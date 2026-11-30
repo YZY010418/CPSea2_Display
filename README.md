@@ -14,7 +14,7 @@ CPSea2 的响应式三维结构展示站点，可部署到 GitHub Pages。纯静
 
 支持鼠标/触屏旋转、滚轮/双指缩放、缩放按钮、重置、自动旋转、全屏、聚焦肽段、构象切换和原始结构下载。CPbase 可分别叠加肽段/受体侧链棒状图，merged 可叠加受体侧链；切换样例保留显示偏好。桌面与手机采用不同布局；3D 视图接近屏幕时才加载。
 
-官方入口：[CPSea2](https://github.com/YZY010418/CPSea2) · [PepAny](https://github.com/YZY010418/PepAny) · [Hugging Face](https://huggingface.co/datasets/YZY010418/CPSea2)
+官方入口：[CPSea2](https://github.com/YZY010418/CPSea2) · [PepAny](https://github.com/YZY010418/PepAny) · [Hugging Face](https://huggingface.co/datasets/YZY010418/CPSea2) · [CPSea](https://github.com/YZY010418/CPSea)
 
 ## 本地预览
 
