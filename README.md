@@ -1,5 +1,7 @@
 # CPSea2_Display
 
+网站：[CPSea2 Display](https://YZY010418.github.io/CPSea2_Display/) · [部署状态](https://github.com/YZY010418/CPSea2_Display/actions/workflows/pages.yml)
+
 CPSea2 的响应式三维结构展示站点，可部署到 GitHub Pages。纯静态 HTML/CSS/JavaScript；分子渲染使用本地随附的 **3Dmol.js 2.5.5**，浏览结构无需连接 SSH、数据库或第三方 CDN。
 
 ## 展示内容
@@ -38,7 +40,7 @@ bash scripts/publish-github.sh YZY010418
 
 发布脚本会检查当前账号、创建同名 public 仓库（若不存在）、提交并推送项目、将 Pages 构建方式设为 GitHub Actions。它拒绝修改已有非空远程仓库及覆盖不同的本地 origin。
 
-成功部署后的默认地址：`https://YZY010418.github.io/CPSea2_Display/`。这只是预期地址，**不表示当前已上线**。以 GitHub Actions `Deploy GitHub Pages` 工作流结果为准。
+站点地址：`https://YZY010418.github.io/CPSea2_Display/`。后续推送到 `main` 会触发 GitHub Actions `Deploy GitHub Pages` 工作流，自动更新网站。
 
 也可以手动创建名为 `CPSea2_Display` 的 public 仓库，推送本项目，然后在 **Settings → Pages → Source** 选择 **GitHub Actions**。所有资源链接均为相对路径，兼容 GitHub Pages 的项目子路径。
 
