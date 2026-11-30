@@ -12,7 +12,7 @@ CPSea2 的响应式三维结构展示站点，可部署到 GitHub Pages。纯静
 | CPcap | 6 类化学结构 × 3 个构象 | 全原子 ball-and-stick，保留显式氢 |
 | CPbase_PDB + CPcap | 6 个已 merge、relax 的复合物 | 受体 cartoon，肽和 cap 原子细节 |
 
-支持鼠标/触屏旋转、滚轮/双指缩放、缩放按钮、重置、自动旋转、全屏、聚焦肽段、构象切换和原始结构下载。桌面与手机采用不同布局；3D 视图接近屏幕时才加载。
+支持鼠标/触屏旋转、滚轮/双指缩放、缩放按钮、重置、自动旋转、全屏、聚焦肽段、构象切换和原始结构下载。CPbase 可分别叠加肽段/受体侧链棒状图，merged 可叠加受体侧链；切换样例保留显示偏好。桌面与手机采用不同布局；3D 视图接近屏幕时才加载。
 
 官方入口：[CPSea2](https://github.com/YZY010418/CPSea2) · [PepAny](https://github.com/YZY010418/PepAny) · [Hugging Face](https://huggingface.co/datasets/YZY010418/CPSea2)
 
@@ -43,6 +43,16 @@ bash scripts/publish-github.sh YZY010418
 站点地址：`https://YZY010418.github.io/CPSea2_Display/`。后续推送到 `main` 会触发 GitHub Actions `Deploy GitHub Pages` 工作流，自动更新网站。
 
 也可以手动创建名为 `CPSea2_Display` 的 public 仓库，推送本项目，然后在 **Settings → Pages → Source** 选择 **GitHub Actions**。所有资源链接均为相对路径，兼容 GitHub Pages 的项目子路径。
+
+## Logo 下载
+
+沿用网页左上角的双环图案，PNG 分辨率均为 1024 × 1024：
+
+- [白底方形 PNG](assets/branding/cpsea2-logo-qr.png)：可直接作为二维码中央图标。
+- [透明底 PNG](assets/branding/cpsea2-logo-transparent.png)：方便排版叠放。
+- [透明矢量 SVG](assets/branding/cpsea2-logo-transparent.svg)：可无损缩放。
+
+运行 `node scripts/export-logo.mjs` 可从网页原始 SVG 重新导出，需先 `npm ci` 并安装本机 Google Chrome。
 
 ## 数据真实性与层级
 

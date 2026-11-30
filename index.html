@@ -114,6 +114,18 @@
               <option>Loading complexes…</option>
             </select>
             <div id="base-meta" class="metadata"></div>
+            <div class="check-row">
+              <input type="checkbox" id="base-peptide-sidechains" />
+              <label for="base-peptide-sidechains"
+                >Show peptide side chains</label
+              >
+            </div>
+            <div class="check-row">
+              <input type="checkbox" id="base-receptor-sidechains" />
+              <label for="base-receptor-sidechains"
+                >Show receptor side chains</label
+              >
+            </div>
             <p class="data-note">
               CPbase retains source coordinates; these linear complexes have not
               been relaxed.
@@ -304,6 +316,12 @@
               <input type="checkbox" id="merged-receptor" checked /><label
                 for="merged-receptor"
                 >Show receptor</label
+              >
+            </div>
+            <div class="check-row">
+              <input type="checkbox" id="merged-receptor-sidechains" />
+              <label for="merged-receptor-sidechains"
+                >Show receptor side chains</label
               >
             </div>
             <div class="check-row">

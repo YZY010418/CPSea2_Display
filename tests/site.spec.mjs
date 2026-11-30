@@ -137,3 +137,81 @@ test("desktop view and native interaction", async ({ page }) => {
     fullPage: false,
   });
 });
+
+test("side-chain toggles preserve cartoons and respect receptor visibility", async ({
+  page,
+}) => {
+  // Inspect render styles without exposing a debug API in the shipped page.
+  await page.route("**/app.js", async (route) => {
+    const response = await route.fetch();
+    const source = await response.text();
+    await route.fulfill({
+      response,
+      body: source.replace(
+        "const viewers = new Map();",
+        "const viewers = new Map(); window.__testViewers = viewers;",
+      ),
+    });
+  });
+  async function counts(key, chain) {
+    return page.evaluate(
+      ({ key, chain }) => {
+        const atoms = window.__testViewers
+          .get(key)
+          .selectedAtoms({ chain })
+          .filter((a) => !["ACE", "NME", "CAP"].includes(a.resn));
+        return {
+          sticks: atoms.filter((a) => a.style.stick).length,
+          cartoons: atoms.filter((a) => a.style.cartoon).length,
+          backboneSticks: atoms.filter(
+            (a) =>
+              ["N", "C", "O", "OXT"].includes(a.atom) &&
+              !(a.resn === "PRO" && a.atom === "N") &&
+              a.style.stick,
+          ).length,
+          hydrogenSticks: atoms.filter((a) => a.elem === "H" && a.style.stick)
+            .length,
+        };
+      },
+      { key, chain },
+    );
+  }
+  await page.goto("/");
+  await ready(page, "base");
+  expect((await counts("base", "L")).sticks).toBe(0);
+  await page.check("#base-peptide-sidechains");
+  const peptide = await counts("base", "L");
+  expect(peptide.sticks).toBeGreaterThan(0);
+  expect(peptide.cartoons).toBeGreaterThan(0);
+  expect(peptide.backboneSticks).toBe(0);
+  expect((await counts("base", "R")).sticks).toBe(0);
+  await page.check("#base-receptor-sidechains");
+  const receptor = await counts("base", "R");
+  expect(receptor.sticks).toBeGreaterThan(0);
+  expect(receptor.cartoons).toBeGreaterThan(0);
+  expect(receptor.backboneSticks).toBe(0);
+  expect(receptor.hydrogenSticks).toBe(0);
+  await page.selectOption("#base-complex", "1");
+  await ready(page, "base");
+  expect((await counts("base", "L")).sticks).toBeGreaterThan(0);
+  expect((await counts("base", "R")).sticks).toBeGreaterThan(0);
+  await page.uncheck("#base-peptide-sidechains");
+  expect((await counts("base", "L")).sticks).toBe(0);
+  expect((await counts("base", "R")).sticks).toBeGreaterThan(0);
+  await page.uncheck("#base-receptor-sidechains");
+  expect((await counts("base", "R")).sticks).toBe(0);
+  await ready(page, "merged");
+  await page.check("#merged-receptor-sidechains");
+  expect((await counts("merged", "R")).sticks).toBeGreaterThan(0);
+  await page.uncheck("#merged-receptor");
+  await expect(page.locator("#merged-receptor-sidechains")).toBeDisabled();
+  expect((await counts("merged", "R")).sticks).toBe(0);
+  expect((await counts("merged", "R")).cartoons).toBe(0);
+  await page.check("#merged-receptor");
+  await expect(page.locator("#merged-receptor-sidechains")).toBeEnabled();
+  expect((await counts("merged", "R")).sticks).toBeGreaterThan(0);
+  await page.selectOption("#merged-sample", "1");
+  await ready(page, "merged");
+  expect((await counts("merged", "R")).sticks).toBeGreaterThan(0);
+  expect((await counts("merged", "R")).hydrogenSticks).toBe(0);
+});

@@ -123,6 +123,21 @@ function carbonStyle(color, sphere = false) {
     ...(sphere ? { sphere: { scale: 0.25, colorscheme } } : {}),
   };
 }
+function addSideChains(viewer, chains, color) {
+  viewer.addStyle(
+    {
+      chain: chains,
+      predicate: (atom) => {
+        if (atom.elem === "H" || ["ACE", "NME", "CAP"].includes(atom.resn))
+          return false;
+        // Keep CA as the side-chain anchor and the proline N–CD ring closure.
+        if (atom.resn === "PRO" && atom.atom === "N") return true;
+        return !["N", "C", "O", "OXT"].includes(atom.atom);
+      },
+    },
+    carbonStyle(color),
+  );
+}
 function applyStyle(key) {
   const viewer = viewers.get(key),
     state = states.get(key);
@@ -141,13 +156,22 @@ function applyStyle(key) {
       { chain: sample.ligandChains || ["L"] },
       { cartoon: { color: colors.peptide, thickness: 0.65 } },
     );
+    if ($("base-peptide-sidechains").checked)
+      addSideChains(viewer, sample.ligandChains || ["L"], colors.peptide);
+    if ($("base-receptor-sidechains").checked)
+      addSideChains(viewer, sample.receptorChains || ["R"], colors.receptor);
     viewer.setStyle({ resn: ["ACE", "NME"] }, carbonStyle(colors.peptide));
   } else {
-    if ($("merged-receptor").checked)
+    const showReceptor = $("merged-receptor").checked;
+    $("merged-receptor-sidechains").disabled = !showReceptor;
+    if (showReceptor) {
       viewer.setStyle(
         { chain: sample.receptorChains || ["R"] },
         { cartoon: { color: colors.receptor, opacity: 0.8 } },
       );
+      if ($("merged-receptor-sidechains").checked)
+        addSideChains(viewer, sample.receptorChains || ["R"], colors.receptor);
+    }
     viewer.setStyle(
       { chain: sample.ligandChains || ["L"] },
       carbonStyle(colors.peptide),
@@ -291,6 +315,8 @@ async function initBase() {
   $("base-cluster").addEventListener("change", chooseCluster);
   $("base-group").addEventListener("change", chooseGroup);
   $("base-complex").addEventListener("change", chooseComplex);
+  for (const id of ["base-peptide-sidechains", "base-receptor-sidechains"])
+    $(id).addEventListener("change", () => applyStyle("base"));
   chooseCluster();
 }
 async function initCap() {
@@ -384,7 +410,11 @@ async function initMerged() {
     selectStructure("merged", sample);
   }
   $("merged-sample").addEventListener("change", chooseSample);
-  for (const id of ["merged-receptor", "merged-hydrogens"])
+  for (const id of [
+    "merged-receptor",
+    "merged-receptor-sidechains",
+    "merged-hydrogens",
+  ])
     $(id).addEventListener("change", () => applyStyle("merged"));
   chooseSample();
 }
