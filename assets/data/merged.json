@@ -1,0 +1,374 @@
+[
+  {
+    "id": "alkene-a-130",
+    "label": "Alkene-A \u00b7 1EER",
+    "type": "Alkene-A",
+    "file": "assets/structures/merged/Alkene-A_merged_130_relaxed.pdb",
+    "format": "pdb",
+    "receptorChains": [
+      "R"
+    ],
+    "ligandChains": [
+      "L"
+    ],
+    "capSelection": {
+      "chain": "L",
+      "resn": "CAP",
+      "resi": 1
+    },
+    "atomCount": 3379,
+    "hydrogenCount": 1713,
+    "peptideResidueCount": 9,
+    "receptorResidueCount": 195,
+    "capAtomCount": 34,
+    "baseName": "1EER_cluster12",
+    "ligandId": "22",
+    "capName": "Alkene-A_b0009_conformers_10_relaxed",
+    "alignmentMode": "mode_1",
+    "anchorRmsdAngstrom": 0.413745,
+    "descriptorDistance": 0.74444,
+    "sourceDataset": "CPbase_PDB + CPcap",
+    "source": "CappingGen/Alkene-A_Matched_Relaxed/Alkene-A_merged_130_relaxed.pdb",
+    "sourceMetadata": "CappingGen/Alkene-A_Matched/capping_align_batch_metadata.csv",
+    "sha256": "46dbd1f2cd657e1d5a72ae5ed946751e0fe216571f7e132aaa7ffc57b977ec01",
+    "relaxation": {
+      "status": "relaxed",
+      "software": "Schrodinger",
+      "forceField": "OPLS4",
+      "maxSteps": 200,
+      "gradientConvergence": 0.05,
+      "dielectricConstant": 80.0,
+      "protocol": "Hydrogens added to all atoms; chain L minimized with chain R position-frozen.",
+      "evidenceFile": "CappingGen/BatchRelax.log",
+      "logExcerpt": "Output directory: Alkene-A_Matched_Relaxed\nOutput type: inferred from input (.sdf/.sd -> .sdf, .pdb/.pdb.gz -> .pdb)\nLigand ASL: chain.name \"L\"\nHydrogen scope: all\nMax steps: 200\nGradient convergence: 0.05\nDielectric constant: 80.0\nForce field: OPLS4\nProcessors: 96\n\n=== Relaxation Results ===\nSuccess: 12447\nSkipped: 0\nErrors: 0",
+      "coordinateComparisonToUnrelaxed": {
+        "L": {
+          "matchedAtoms": 82,
+          "coordinateRmsdAngstrom": 0.565534,
+          "maximumDisplacementAngstrom": 1.644463
+        },
+        "R": {
+          "matchedAtoms": 1584,
+          "coordinateRmsdAngstrom": 0.0,
+          "maximumDisplacementAngstrom": 0.0
+        }
+      },
+      "note": "The batch log records successful execution, not a per-structure convergence certificate."
+    },
+    "sampling": {
+      "seed": 20261130,
+      "method": "One shuffled valid record per chemistry; 8\u201324 peptide residues, source file <= 600000 bytes, chains L/R, CAP residue and CONECT present."
+    },
+    "capPeptideCrosslinkCount": 2
+  },
+  {
+    "id": "disulfide-a-11279",
+    "label": "Disulfide-A \u00b7 5GKP",
+    "type": "Disulfide-A",
+    "file": "assets/structures/merged/Disulfide-A_merged_11279_relaxed.pdb",
+    "format": "pdb",
+    "receptorChains": [
+      "R"
+    ],
+    "ligandChains": [
+      "L"
+    ],
+    "capSelection": {
+      "chain": "L",
+      "resn": "CAP",
+      "resi": 1
+    },
+    "atomCount": 2194,
+    "hydrogenCount": 1129,
+    "peptideResidueCount": 10,
+    "receptorResidueCount": 130,
+    "capAtomCount": 32,
+    "baseName": "5GKP_cluster15",
+    "ligandId": "6",
+    "capName": "Disulfide-A_b0016_conformers_9_relaxed",
+    "alignmentMode": "mode_1",
+    "anchorRmsdAngstrom": 0.457435,
+    "descriptorDistance": 1.824728,
+    "sourceDataset": "CPbase_PDB + CPcap",
+    "source": "CappingGen/Disulfide-A_Matched_Relaxed/Disulfide-A_merged_11279_relaxed.pdb",
+    "sourceMetadata": "CappingGen/Disulfide-A_Matched/capping_align_batch_metadata.csv",
+    "sha256": "fbb04d447bce95d5a723ded285a222244906bf188dc5bba301b50907f8a5ab13",
+    "relaxation": {
+      "status": "relaxed",
+      "software": "Schrodinger",
+      "forceField": "OPLS4",
+      "maxSteps": 200,
+      "gradientConvergence": 0.05,
+      "dielectricConstant": 80.0,
+      "protocol": "Hydrogens added to all atoms; chain L minimized with chain R position-frozen.",
+      "evidenceFile": "CappingGen/BatchRelax.log",
+      "logExcerpt": "Output directory: Disulfide-A_Matched_Relaxed\nOutput type: inferred from input (.sdf/.sd -> .sdf, .pdb/.pdb.gz -> .pdb)\nLigand ASL: chain.name \"L\"\nHydrogen scope: all\nMax steps: 200\nGradient convergence: 0.05\nDielectric constant: 80.0\nForce field: OPLS4\nProcessors: 96\n\n=== Relaxation Results ===\nSuccess: 26869\nSkipped: 0\nErrors: 0",
+      "coordinateComparisonToUnrelaxed": {
+        "L": {
+          "matchedAtoms": 97,
+          "coordinateRmsdAngstrom": 0.812371,
+          "maximumDisplacementAngstrom": 1.652336
+        },
+        "R": {
+          "matchedAtoms": 968,
+          "coordinateRmsdAngstrom": 0.0,
+          "maximumDisplacementAngstrom": 0.0
+        }
+      },
+      "note": "The batch log records successful execution, not a per-structure convergence certificate."
+    },
+    "sampling": {
+      "seed": 20261130,
+      "method": "One shuffled valid record per chemistry; 8\u201324 peptide residues, source file <= 600000 bytes, chains L/R, CAP residue and CONECT present."
+    },
+    "capPeptideCrosslinkCount": 2
+  },
+  {
+    "id": "ester-a-521",
+    "label": "Ester-A \u00b7 1IV4",
+    "type": "Ester-A",
+    "file": "assets/structures/merged/Ester-A_merged_521_relaxed.pdb",
+    "format": "pdb",
+    "receptorChains": [
+      "R"
+    ],
+    "ligandChains": [
+      "L"
+    ],
+    "capSelection": {
+      "chain": "L",
+      "resn": "CAP",
+      "resi": 1
+    },
+    "atomCount": 2045,
+    "hydrogenCount": 1046,
+    "peptideResidueCount": 10,
+    "receptorResidueCount": 120,
+    "capAtomCount": 47,
+    "baseName": "1IV4_cluster19",
+    "ligandId": "9",
+    "capName": "Ester-A_b0036_conformers_85_relaxed",
+    "alignmentMode": "mode_1",
+    "anchorRmsdAngstrom": 0.460053,
+    "descriptorDistance": 1.298681,
+    "sourceDataset": "CPbase_PDB + CPcap",
+    "source": "CappingGen/Ester-A_Matched_Relaxed/Ester-A_merged_521_relaxed.pdb",
+    "sourceMetadata": "CappingGen/Ester-A_Matched/capping_align_batch_metadata.csv",
+    "sha256": "aefc3f57feadbac133887944ed4c5553cda691db3a1124f6d18eb6b5ce1c303d",
+    "relaxation": {
+      "status": "relaxed",
+      "software": "Schrodinger",
+      "forceField": "OPLS4",
+      "maxSteps": 200,
+      "gradientConvergence": 0.05,
+      "dielectricConstant": 80.0,
+      "protocol": "Hydrogens added to all atoms; chain L minimized with chain R position-frozen.",
+      "evidenceFile": "CappingGen/BatchRelax.log",
+      "logExcerpt": "Output directory: Ester-A_Matched_Relaxed\nOutput type: inferred from input (.sdf/.sd -> .sdf, .pdb/.pdb.gz -> .pdb)\nLigand ASL: chain.name \"L\"\nHydrogen scope: all\nMax steps: 200\nGradient convergence: 0.05\nDielectric constant: 80.0\nForce field: OPLS4\nProcessors: 96\n\n=== Relaxation Results ===\nSuccess: 23319\nSkipped: 0\nErrors: 0",
+      "coordinateComparisonToUnrelaxed": {
+        "L": {
+          "matchedAtoms": 107,
+          "coordinateRmsdAngstrom": 0.682806,
+          "maximumDisplacementAngstrom": 2.907185
+        },
+        "R": {
+          "matchedAtoms": 892,
+          "coordinateRmsdAngstrom": 0.0,
+          "maximumDisplacementAngstrom": 0.0
+        }
+      },
+      "note": "The batch log records successful execution, not a per-structure convergence certificate."
+    },
+    "sampling": {
+      "seed": 20261130,
+      "method": "One shuffled valid record per chemistry; 8\u201324 peptide residues, source file <= 600000 bytes, chains L/R, CAP residue and CONECT present."
+    },
+    "capPeptideCrosslinkCount": 2
+  },
+  {
+    "id": "thioether-b-11548",
+    "label": "ThioEther-B \u00b7 8DAW",
+    "type": "ThioEther-B",
+    "file": "assets/structures/merged/ThioEther-B_merged_11548_relaxed.pdb",
+    "format": "pdb",
+    "receptorChains": [
+      "R"
+    ],
+    "ligandChains": [
+      "L"
+    ],
+    "capSelection": {
+      "chain": "L",
+      "resn": "CAP",
+      "resi": 1
+    },
+    "atomCount": 3124,
+    "hydrogenCount": 1553,
+    "peptideResidueCount": 13,
+    "receptorResidueCount": 188,
+    "capAtomCount": 42,
+    "baseName": "8DAW_cluster86",
+    "ligandId": "10",
+    "capName": "ThioEther-B_b0001_conformers_92_relaxed",
+    "alignmentMode": "mode_2",
+    "anchorRmsdAngstrom": 0.490198,
+    "descriptorDistance": 2.67025,
+    "sourceDataset": "CPbase_PDB + CPcap",
+    "source": "CappingGen/ThioEther-B_Matched_Relaxed/ThioEther-B_merged_11548_relaxed.pdb",
+    "sourceMetadata": "CappingGen/ThioEther-B_Matched/capping_align_batch_metadata.csv",
+    "sha256": "2d5446c879f5c5ff1ce3f5b7d4d1f23ea110408cf13ed017439254dab807ea02",
+    "relaxation": {
+      "status": "relaxed",
+      "software": "Schrodinger",
+      "forceField": "OPLS4",
+      "maxSteps": 200,
+      "gradientConvergence": 0.05,
+      "dielectricConstant": 80.0,
+      "protocol": "Hydrogens added to all atoms; chain L minimized with chain R position-frozen.",
+      "evidenceFile": "CappingGen/BatchRelax.log",
+      "logExcerpt": "Output directory: ThioEther-B_Matched_Relaxed\nOutput type: inferred from input (.sdf/.sd -> .sdf, .pdb/.pdb.gz -> .pdb)\nLigand ASL: chain.name \"L\"\nHydrogen scope: all\nMax steps: 200\nGradient convergence: 0.05\nDielectric constant: 80.0\nForce field: OPLS4\nProcessors: 96\n\n=== Relaxation Results ===\nSuccess: 12042\nSkipped: 0\nErrors: 0",
+      "coordinateComparisonToUnrelaxed": {
+        "L": {
+          "matchedAtoms": 141,
+          "coordinateRmsdAngstrom": 0.733325,
+          "maximumDisplacementAngstrom": 2.938802
+        },
+        "R": {
+          "matchedAtoms": 1430,
+          "coordinateRmsdAngstrom": 0.0,
+          "maximumDisplacementAngstrom": 0.0
+        }
+      },
+      "note": "The batch log records successful execution, not a per-structure convergence certificate."
+    },
+    "sampling": {
+      "seed": 20261130,
+      "method": "One shuffled valid record per chemistry; 8\u201324 peptide residues, source file <= 600000 bytes, chains L/R, CAP residue and CONECT present."
+    },
+    "capPeptideCrosslinkCount": 2
+  },
+  {
+    "id": "thioether-c-17738",
+    "label": "ThioEther-C \u00b7 7Y7U",
+    "type": "ThioEther-C",
+    "file": "assets/structures/merged/ThioEther-C_merged_17738_relaxed.pdb",
+    "format": "pdb",
+    "receptorChains": [
+      "R"
+    ],
+    "ligandChains": [
+      "L"
+    ],
+    "capSelection": {
+      "chain": "L",
+      "resn": "CAP",
+      "resi": 1
+    },
+    "atomCount": 1144,
+    "hydrogenCount": 553,
+    "peptideResidueCount": 13,
+    "receptorResidueCount": 63,
+    "capAtomCount": 45,
+    "baseName": "7Y7U_cluster9",
+    "ligandId": "25",
+    "capName": "ThioEther-C_b0036_conformers_87_relaxed",
+    "alignmentMode": "mode_1",
+    "anchorRmsdAngstrom": 0.321395,
+    "descriptorDistance": 0.989642,
+    "sourceDataset": "CPbase_PDB + CPcap",
+    "source": "CappingGen/ThioEther-C_Matched_Relaxed/ThioEther-C_merged_17738_relaxed.pdb",
+    "sourceMetadata": "CappingGen/ThioEther-C_Matched/capping_align_batch_metadata.csv",
+    "sha256": "fc678f5fce4cce7f07bf8215c5e4303c181fe07c40efb197e7edc68fc2cb8be0",
+    "relaxation": {
+      "status": "relaxed",
+      "software": "Schrodinger",
+      "forceField": "OPLS4",
+      "maxSteps": 200,
+      "gradientConvergence": 0.05,
+      "dielectricConstant": 80.0,
+      "protocol": "Hydrogens added to all atoms; chain L minimized with chain R position-frozen.",
+      "evidenceFile": "CappingGen/BatchRelax.log",
+      "logExcerpt": "Output directory: ThioEther-C_Matched_Relaxed\nOutput type: inferred from input (.sdf/.sd -> .sdf, .pdb/.pdb.gz -> .pdb)\nLigand ASL: chain.name \"L\"\nHydrogen scope: all\nMax steps: 200\nGradient convergence: 0.05\nDielectric constant: 80.0\nForce field: OPLS4\nProcessors: 96\n\n=== Relaxation Results ===\nSuccess: 19400\nSkipped: 0\nErrors: 0",
+      "coordinateComparisonToUnrelaxed": {
+        "L": {
+          "matchedAtoms": 122,
+          "coordinateRmsdAngstrom": 0.721704,
+          "maximumDisplacementAngstrom": 2.044864
+        },
+        "R": {
+          "matchedAtoms": 469,
+          "coordinateRmsdAngstrom": 0.0,
+          "maximumDisplacementAngstrom": 0.0
+        }
+      },
+      "note": "The batch log records successful execution, not a per-structure convergence certificate."
+    },
+    "sampling": {
+      "seed": 20261130,
+      "method": "One shuffled valid record per chemistry; 8\u201324 peptide residues, source file <= 600000 bytes, chains L/R, CAP residue and CONECT present."
+    },
+    "capPeptideCrosslinkCount": 2
+  },
+  {
+    "id": "triazole-a-8106",
+    "label": "Triazole-A \u00b7 6EBA",
+    "type": "Triazole-A",
+    "file": "assets/structures/merged/Triazole-A_merged_8106_relaxed.pdb",
+    "format": "pdb",
+    "receptorChains": [
+      "R"
+    ],
+    "ligandChains": [
+      "L"
+    ],
+    "capSelection": {
+      "chain": "L",
+      "resn": "CAP",
+      "resi": 1
+    },
+    "atomCount": 1592,
+    "hydrogenCount": 806,
+    "peptideResidueCount": 10,
+    "receptorResidueCount": 83,
+    "capAtomCount": 36,
+    "baseName": "6EBA_cluster5",
+    "ligandId": "25",
+    "capName": "Triazole-A_b0008_conformers_84_relaxed",
+    "alignmentMode": "mode_2",
+    "anchorRmsdAngstrom": 0.464597,
+    "descriptorDistance": 1.943496,
+    "sourceDataset": "CPbase_PDB + CPcap",
+    "source": "CappingGen/Triazole-A_Matched_Relaxed/Triazole-A_merged_8106_relaxed.pdb",
+    "sourceMetadata": "CappingGen/Triazole-A_Matched/capping_align_batch_metadata.csv",
+    "sha256": "f510eaddef377608f804111dba8c6a1c32c5dcd45acf94ded25603567d3d8556",
+    "relaxation": {
+      "status": "relaxed",
+      "software": "Schrodinger",
+      "forceField": "OPLS4",
+      "maxSteps": 200,
+      "gradientConvergence": 0.05,
+      "dielectricConstant": 80.0,
+      "protocol": "Hydrogens added to all atoms; chain L minimized with chain R position-frozen.",
+      "evidenceFile": "CappingGen/BatchRelax.log",
+      "logExcerpt": "Output directory: Triazole-A_Matched_Relaxed\nOutput type: inferred from input (.sdf/.sd -> .sdf, .pdb/.pdb.gz -> .pdb)\nLigand ASL: chain.name \"L\"\nHydrogen scope: all\nMax steps: 200\nGradient convergence: 0.05\nDielectric constant: 80.0\nForce field: OPLS4\nProcessors: 96\n\n=== Relaxation Results ===\nSuccess: 15719\nSkipped: 0\nErrors: 0",
+      "coordinateComparisonToUnrelaxed": {
+        "L": {
+          "matchedAtoms": 94,
+          "coordinateRmsdAngstrom": 0.56042,
+          "maximumDisplacementAngstrom": 1.905861
+        },
+        "R": {
+          "matchedAtoms": 692,
+          "coordinateRmsdAngstrom": 0.0,
+          "maximumDisplacementAngstrom": 0.0
+        }
+      },
+      "note": "The batch log records successful execution, not a per-structure convergence certificate."
+    },
+    "sampling": {
+      "seed": 20261130,
+      "method": "One shuffled valid record per chemistry; 8\u201324 peptide residues, source file <= 600000 bytes, chains L/R, CAP residue and CONECT present."
+    },
+    "capPeptideCrosslinkCount": 2
+  }
+]

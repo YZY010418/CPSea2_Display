@@ -1,0 +1,18 @@
+{
+  "name": "cpsea2-display",
+  "version": "1.0.0",
+  "description": "An interactive structural atlas of CPbase, CPcap and relaxed merged complexes",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/validate.mjs && node scripts/build.mjs",
+    "test": "playwright test",
+    "validate": "node scripts/validate.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "1.58.2"
+  },
+  "private": true
+}

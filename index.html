@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7f4" />
+    <meta
+      name="description"
+      content="Explore CPSea2 in 3D: CPbase peptide–receptor complexes, all-atom CPcap conformers, and relaxed cyclic complexes composed from both datasets."
+    />
+    <title>CPSea2 Display · A structural atlas</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="assets/vendor/3Dmol-min.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#cpbase">Skip to structures</a>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="CPSea2 home"
+        ><svg viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M25 8C19 1 6 5 6 15s14 15 20 7M10 12c5-8 15-2 14 5s-10 11-15 4"
+          />
+          <circle cx="25" cy="8" r="3" />
+          <circle cx="9" cy="21" r="3" /></svg
+        >CPSea<span>2</span><small>DISPLAY</small></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="#cpbase">CPbase</a><a href="#cpcap">CPcap</a
+        ><a href="#merged">Merged</a
+        ><a href="#resources" class="nav-resource">Resources ↗</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="intro wrap" aria-labelledby="intro-title">
+        <div class="eyebrow">
+          <span class="status-dot"></span> A STRUCTURAL ATLAS OF CPSEA2
+        </div>
+        <div class="intro-grid">
+          <h1 id="intro-title">
+            Linear foundations.<br /><em>Cyclic possibilities.</em>
+          </h1>
+          <div class="intro-copy">
+            <p>
+              Explore the building blocks of peptide binder design. Follow real
+              structures from linear peptide–receptor interfaces to capping
+              conformers and relaxed cyclic complexes.
+            </p>
+            <a class="text-link" href="#cpbase"
+              >Explore the structures <span>↓</span></a
+            >
+          </div>
+        </div>
+        <div class="journey" aria-label="Dataset composition pathway">
+          <a href="#cpbase"
+            ><span class="step-num">01</span><strong>CPbase</strong
+            ><span>Linear peptide · receptor</span></a
+          ><span class="join">+</span
+          ><a href="#cpcap"
+            ><span class="step-num">02</span><strong>CPcap</strong
+            ><span>Capping conformers</span></a
+          ><span class="join">→</span
+          ><a href="#merged"
+            ><span class="step-num">03</span><strong>Merge & relax</strong
+            ><span>Cyclic peptide · receptor</span></a
+          >
+        </div>
+      </section>
+      <section class="section wrap" id="cpbase" aria-labelledby="base-title">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">01 / LINEAR FOUNDATIONS</div>
+            <h2 id="base-title">Inside CPbase</h2>
+          </div>
+          <p>
+            Explore the hierarchy, then rotate a real peptide–receptor complex.
+            Each choice below follows the dataset’s recorded membership.
+          </p>
+        </div>
+        <div class="hierarchy">
+          <div>
+            <span class="level">LEVEL 01</span>
+            <h3>Cluster</h3>
+            <p>Groups related by receptor sequence similarity.</p>
+          </div>
+          <span class="hierarchy-arrow">→</span>
+          <div>
+            <span class="level">LEVEL 02</span>
+            <h3>Group</h3>
+            <p>Related peptide windows mined from the same source region.</p>
+          </div>
+          <span class="hierarchy-arrow">→</span>
+          <div>
+            <span class="level">LEVEL 03</span>
+            <h3>Complex</h3>
+            <p>One peptide window paired with its own receptor residues.</p>
+          </div>
+        </div>
+        <div class="explorer" id="base-explorer">
+          <aside class="inspector">
+            <div class="panel-heading">
+              <span class="status-dot"></span> CPBASE EXPLORER
+              <span class="small-tag">CARTOON</span>
+            </div>
+            <label for="base-cluster">01 <span>Cluster</span></label
+            ><select id="base-cluster" disabled>
+              <option>Loading clusters…</option></select
+            ><label for="base-group">02 <span>Group</span></label
+            ><select id="base-group" disabled>
+              <option>Loading groups…</option></select
+            ><label for="base-complex">03 <span>Complex</span></label
+            ><select id="base-complex" disabled>
+              <option>Loading complexes…</option>
+            </select>
+            <div id="base-meta" class="metadata"></div>
+            <p class="data-note">
+              CPbase retains source coordinates; these linear complexes have not
+              been relaxed.
+            </p>
+          </aside>
+          <div class="structure-panel">
+            <div class="view-top">
+              <span id="base-caption">CPbase · peptide–receptor complex</span
+              ><span class="live-label">INTERACTIVE 3D</span>
+            </div>
+            <div class="canvas-wrap">
+              <div
+                id="base-viewer"
+                class="molecule"
+                aria-label="Interactive CPbase molecular structure"
+              ></div>
+              <div class="viewer-status" id="base-status" role="status">
+                Loading structural data…
+              </div>
+              <div class="viewer-tools" data-view="base">
+                <button data-action="zoom-in" aria-label="Zoom in CPbase">
+                  +</button
+                ><button data-action="zoom-out" aria-label="Zoom out CPbase">
+                  −</button
+                ><button data-action="reset" aria-label="Reset CPbase view">
+                  ↺</button
+                ><button
+                  data-action="fullscreen"
+                  aria-label="Expand CPbase viewer"
+                >
+                  ⛶
+                </button>
+              </div>
+              <div class="legend">
+                <span><i class="swatch receptor"></i>Receptor</span
+                ><span><i class="swatch peptide"></i>Peptide</span>
+              </div>
+            </div>
+            <div class="view-bottom">
+              <span class="gesture"
+                >Drag to rotate · scroll or pinch to zoom</span
+              >
+              <div class="button-row" data-view="base">
+                <button data-action="focus">Focus peptide</button
+                ><button data-action="spin" aria-pressed="false">
+                  Auto rotate</button
+                ><a id="base-download" class="download" download>↓ PDB</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <details class="provenance">
+          <summary>About this sample & the hierarchy</summary>
+          <div id="base-provenance">Loading source information…</div>
+          <p>
+            The <code>_clusterN</code> suffix in source filenames identifies a
+            mined <strong>group</strong>. The upper-level sequence cluster is a
+            separate assignment. Displayed counts describe this curated sample,
+            not the full dataset.
+          </p>
+        </details>
+      </section>
+      <section
+        class="section cap-section"
+        id="cpcap"
+        aria-labelledby="cap-title"
+      >
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">02 / CHEMICAL CONNECTIONS</div>
+              <h2 id="cap-title">Meet the caps</h2>
+            </div>
+            <p>
+              Explore all-atom capping structures. Switch chemistry and
+              conformer to see the geometries available for terminal alignment.
+            </p>
+          </div>
+          <div
+            id="cap-types"
+            class="chemistry-tabs"
+            aria-label="Capping chemistry"
+          ></div>
+          <div class="explorer cap-explorer">
+            <aside class="inspector">
+              <div class="panel-heading">
+                CPCAP CONFORMER <span class="small-tag">ALL ATOM</span>
+              </div>
+              <h3 id="cap-name">Capping structure</h3>
+              <p class="panel-description">
+                Atoms and bonds show the local geometry of each sampled cap.
+              </p>
+              <label for="cap-conformer">Conformer</label
+              ><select id="cap-conformer" disabled>
+                <option>Loading conformers…</option>
+              </select>
+              <div id="cap-meta" class="metadata"></div>
+              <div class="check-row">
+                <input type="checkbox" id="cap-hydrogens" checked /><label
+                  for="cap-hydrogens"
+                  >Show hydrogen atoms</label
+                >
+              </div>
+              <div class="check-row">
+                <input type="checkbox" id="cap-spheres" checked /><label
+                  for="cap-spheres"
+                  >Ball-and-stick representation</label
+                >
+              </div>
+            </aside>
+            <div class="structure-panel">
+              <div class="view-top">
+                <span id="cap-caption">CPcap · all-atom geometry</span
+                ><span class="live-label">INTERACTIVE 3D</span>
+              </div>
+              <div class="canvas-wrap">
+                <div
+                  id="cap-viewer"
+                  class="molecule"
+                  aria-label="Interactive all-atom CPcap structure"
+                ></div>
+                <div class="viewer-status" id="cap-status" role="status">
+                  Loading structural data…
+                </div>
+                <div class="viewer-tools" data-view="cap">
+                  <button data-action="zoom-in" aria-label="Zoom in CPcap">
+                    +</button
+                  ><button data-action="zoom-out" aria-label="Zoom out CPcap">
+                    −</button
+                  ><button data-action="reset" aria-label="Reset CPcap view">
+                    ↺</button
+                  ><button
+                    data-action="fullscreen"
+                    aria-label="Expand CPcap viewer"
+                  >
+                    ⛶
+                  </button>
+                </div>
+                <div class="legend atom-legend">
+                  <span><i style="background: #42a795"></i>C</span
+                  ><span><i style="background: #376ce8"></i>N</span
+                  ><span><i style="background: #e25b52"></i>O</span
+                  ><span><i style="background: #edc344"></i>S</span
+                  ><span><i style="background: #d9dedc"></i>H</span>
+                </div>
+              </div>
+              <div class="view-bottom">
+                <span class="gesture"
+                  >Drag to rotate · scroll or pinch to zoom</span
+                >
+                <div class="button-row" data-view="cap">
+                  <button data-action="spin" aria-pressed="false">
+                    Auto rotate</button
+                  ><a id="cap-download" class="download" download>↓ SDF</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <details class="provenance">
+            <summary>Conformer source & preparation</summary>
+            <div id="cap-provenance"></div>
+          </details>
+        </div>
+      </section>
+      <section class="section wrap" id="merged" aria-labelledby="merged-title">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">03 / COMPOSED STRUCTURES</div>
+            <h2 id="merged-title">The pieces, connected.</h2>
+          </div>
+          <p>
+            CPbase and CPcap are aligned at the terminal amides, merged, and
+            relaxed. Inspect the resulting cyclic binder in its receptor
+            context.
+          </p>
+        </div>
+        <div class="explorer">
+          <aside class="inspector">
+            <div class="panel-heading">
+              MERGED COMPLEX <span class="small-tag relaxed">RELAXED</span>
+            </div>
+            <label for="merged-sample">Sample</label
+            ><select id="merged-sample" disabled>
+              <option>Loading relaxed samples…</option>
+            </select>
+            <div id="merged-meta" class="metadata"></div>
+            <div class="check-row">
+              <input type="checkbox" id="merged-receptor" checked /><label
+                for="merged-receptor"
+                >Show receptor</label
+              >
+            </div>
+            <div class="check-row">
+              <input type="checkbox" id="merged-hydrogens" /><label
+                for="merged-hydrogens"
+                >Show hydrogen atoms</label
+              >
+            </div>
+            <p class="data-note">
+              Receptor in cartoon; cyclic binder in atomic detail. Only verified
+              relaxed output files are included.
+            </p>
+          </aside>
+          <div class="structure-panel">
+            <div class="view-top">
+              <span id="merged-caption">CPbase + CPcap · relaxed complex</span
+              ><span class="live-label">INTERACTIVE 3D</span>
+            </div>
+            <div class="canvas-wrap">
+              <div
+                id="merged-viewer"
+                class="molecule"
+                aria-label="Interactive merged and relaxed complex"
+              ></div>
+              <div class="viewer-status" id="merged-status" role="status">
+                Loading structural data…
+              </div>
+              <div class="viewer-tools" data-view="merged">
+                <button
+                  data-action="zoom-in"
+                  aria-label="Zoom in merged complex"
+                >
+                  +</button
+                ><button
+                  data-action="zoom-out"
+                  aria-label="Zoom out merged complex"
+                >
+                  −</button
+                ><button data-action="reset" aria-label="Reset merged view">
+                  ↺</button
+                ><button
+                  data-action="fullscreen"
+                  aria-label="Expand merged viewer"
+                >
+                  ⛶
+                </button>
+              </div>
+              <div class="legend">
+                <span><i class="swatch receptor"></i>Receptor</span
+                ><span><i class="swatch peptide"></i>Peptide</span
+                ><span><i class="swatch cap"></i>Cap</span>
+              </div>
+            </div>
+            <div class="view-bottom">
+              <span class="gesture"
+                >Drag to rotate · scroll or pinch to zoom</span
+              >
+              <div class="button-row" data-view="merged">
+                <button data-action="focus">Focus binder</button
+                ><button data-action="spin" aria-pressed="false">
+                  Auto rotate</button
+                ><a id="merged-download" class="download" download
+                  >↓ Structure</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <details class="provenance">
+          <summary>Merge & relaxation provenance</summary>
+          <div id="merged-provenance"></div>
+        </details>
+      </section>
+      <section
+        class="resources wrap"
+        id="resources"
+        aria-labelledby="resources-title"
+      >
+        <div class="eyebrow">CONTINUE EXPLORING</div>
+        <h2 id="resources-title">From structure to discovery.</h2>
+        <div class="resource-links">
+          <a
+            href="https://github.com/YZY010418/CPSea2"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span>01 / CODE & PROTOCOLS</span><strong>CPSea2 <b>↗</b></strong>
+            <p>Dataset curation, composition and evaluation.</p></a
+          ><a
+            href="https://github.com/YZY010418/PepAny"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span>02 / MODEL</span><strong>PepAny <b>↗</b></strong>
+            <p>Explore the peptide design model.</p></a
+          ><a
+            href="https://huggingface.co/datasets/YZY010418/CPSea2"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span>03 / DATASET</span><strong>Hugging Face <b>↗</b></strong>
+            <p>Access the full CPSea2 dataset.</p></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="wordmark" href="#top"
+        >CPSea<span>2</span><small>DISPLAY</small></a
+      >
+      <p>Real coordinates. Selected examples. Built for exploration.</p>
+      <a href="https://3dmol.org/" target="_blank" rel="noopener noreferrer"
+        >3D rendering by 3Dmol.js ↗</a
+      >
+    </footer>
+    <noscript
+      ><p class="fatal">
+        Enable JavaScript to explore the molecular structures. Dataset and
+        repository links remain available below.
+      </p></noscript
+    >
+  </body>
+</html>
