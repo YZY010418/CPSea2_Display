@@ -1055,3 +1055,13 @@ footer > a:last-child {
     transform: none;
   }
 }
+
+.previous-section {
+  padding-bottom: 18px;
+}
+.previous-repo {
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 18px;
+  grid-column: 1 / -1;
+}

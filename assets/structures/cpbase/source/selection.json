@@ -1,0 +1,85 @@
+{
+  "description": "Three illustrative sequence clusters with two groups and three complexes per group. Cluster 01 is retained. Replacement clusters 02 and 03 use 8\u201320-residue peptides with original rBSA between 0.35 and 0.60; shortest, middle and longest eligible lengths are displayed, choosing rBSA nearest 0.46 at each length. This is a curated display subset, not a random or statistically representative sample.",
+  "replacementCriteria": {
+    "clusterPositions": [
+      2,
+      3
+    ],
+    "minPeptideLength": 8,
+    "maxPeptideLength": 20,
+    "minRbsa": 0.35,
+    "maxRbsa": 0.6,
+    "targetRbsa": 0.46
+  },
+  "clusters": [
+    {
+      "id": "AF-A0A353CAL0-F1_0_cluster1",
+      "groups": [
+        {
+          "id": "AF-A0A353CAL0-F1_0_cluster1",
+          "shard": 3,
+          "ligandIds": [
+            10,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "AF-A0A7W1QY01-F1_0_cluster3",
+          "shard": 8,
+          "ligandIds": [
+            8,
+            7,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AF-A0A2T0WR99-F1_0_cluster0",
+      "groups": [
+        {
+          "id": "AF-A0A2T0WR99-F1_0_cluster0",
+          "shard": 3,
+          "ligandIds": [
+            22,
+            8,
+            17
+          ]
+        },
+        {
+          "id": "AF-A0A1M7IQT5-F1_0_cluster0",
+          "shard": 1,
+          "ligandIds": [
+            12,
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AF-A0A0X3T9W2-F1_0_cluster13",
+      "groups": [
+        {
+          "id": "AF-A0A0X3T9W2-F1_0_cluster4",
+          "shard": 0,
+          "ligandIds": [
+            26,
+            28,
+            3
+          ]
+        },
+        {
+          "id": "AF-A0A831TBJ2-F1_0_cluster1",
+          "shard": 8,
+          "ligandIds": [
+            5,
+            6,
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}

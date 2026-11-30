@@ -1,0 +1,209 @@
+[
+  {
+    "id": "AF-A0A3M5YII5-F1_0_339_350_relaxed_relaxed",
+    "label": "Head-to-tail \u00b7 A0A3M5YII5",
+    "file": "assets/structures/previous/AF-A0A3M5YII5-F1_0_339_350_relaxed_relaxed.pdb",
+    "format": "pdb",
+    "dataset": "CPSea",
+    "receptorChains": [
+      "R"
+    ],
+    "ligandChains": [
+      "L"
+    ],
+    "cyclizationType": "Head-to-tail",
+    "peptideResidueCount": 12,
+    "sequence": "VTRKDELGRLQS",
+    "receptorResidueCount": 60,
+    "atomCount": 1184,
+    "hydrogenCount": 621,
+    "terminalCaps": [],
+    "closureBond": {
+      "serials": [
+        1,
+        194
+      ],
+      "atomNames": [
+        "N",
+        "C"
+      ],
+      "endpoints": [
+        {
+          "chain": "L",
+          "resi": 339,
+          "resn": "VAL",
+          "atom": "N"
+        },
+        {
+          "chain": "L",
+          "resi": 350,
+          "resn": "SER",
+          "atom": "C"
+        }
+      ],
+      "distanceAngstrom": 1.3547,
+      "evidence": "Explicit inter-residue CONECT record in the original PDB; not inferred from distance."
+    },
+    "relaxed": true,
+    "preparationNote": "Original CPSea dataset sample. Its PDB REMARK records OpenMM 8.2 relaxation and lower final energy; coordinates and connectivity are copied unchanged. No new relaxation was performed for this display.",
+    "connectivityNote": "Original CONECT closure: VAL 339 N \u2014 SER 350 C; bond length 1.355 \u00c5. The cyclization bond is preserved in the downloaded PDB.",
+    "relaxation": {
+      "software": "OpenMM 8.2",
+      "initialEnergyKcalMol": -1602.789,
+      "finalEnergyKcalMol": -1647.482,
+      "originalPdbRemarks": [
+        "REMARK   1 CREATED WITH OPENMM 8.2, 2025-09-02",
+        "REMARK   1  INITIAL ENERGY: -1602.789 KCAL/MOL",
+        "REMARK   1  FINAL ENERGY:   -1647.482 KCAL/MOL"
+      ],
+      "note": "The PDB reports relaxation energies, not a per-structure convergence certificate."
+    },
+    "source": "CPSea_samples.tar.gz/CPSea_sample_100/AF-A0A3M5YII5-F1_0_339_350_relaxed_relaxed.pdb.gz",
+    "sourceUrl": "https://github.com/YZY010418/CPSea/blob/2de3e240dc8a4126155557453cdafefe374d60c6/CPSea_samples.tar.gz",
+    "sourceReadmeUrl": "https://github.com/YZY010418/CPSea/blob/2de3e240dc8a4126155557453cdafefe374d60c6/README.md",
+    "sourceCommit": "2de3e240dc8a4126155557453cdafefe374d60c6",
+    "sourceArchiveSha256": "e1caed968c2cd2d651c1912751474e5a1ee2b03a1100a4e9eeefcbf332936297",
+    "sha256": "112b2bf8de6f052da9e4b84a49f4693f7c4abc1e87d397d04aa2fb16f60dfed4",
+    "sampling": "One example per cyclization class from the 100-complex official CPSea sample archive, chosen for peptide length near 12 residues and a compact atom count. This is an illustrative subset, not a random or statistically representative sample."
+  },
+  {
+    "id": "AF-A0A3D0DN39-F1_0_33_43_relaxed_relaxed",
+    "label": "Disulfide \u00b7 A0A3D0DN39",
+    "file": "assets/structures/previous/AF-A0A3D0DN39-F1_0_33_43_relaxed_relaxed.pdb",
+    "format": "pdb",
+    "dataset": "CPSea",
+    "receptorChains": [
+      "R"
+    ],
+    "ligandChains": [
+      "L"
+    ],
+    "cyclizationType": "Disulfide",
+    "peptideResidueCount": 11,
+    "sequence": "CKIFEKAGVTC",
+    "receptorResidueCount": 74,
+    "atomCount": 1344,
+    "hydrogenCount": 695,
+    "terminalCaps": [
+      "ACE",
+      "NME"
+    ],
+    "closureBond": {
+      "serials": [
+        16,
+        171
+      ],
+      "atomNames": [
+        "SG",
+        "SG"
+      ],
+      "endpoints": [
+        {
+          "chain": "L",
+          "resi": 33,
+          "resn": "CYS",
+          "atom": "SG"
+        },
+        {
+          "chain": "L",
+          "resi": 43,
+          "resn": "CYS",
+          "atom": "SG"
+        }
+      ],
+      "distanceAngstrom": 2.0245,
+      "evidence": "Explicit inter-residue CONECT record in the original PDB; not inferred from distance."
+    },
+    "relaxed": true,
+    "preparationNote": "Original CPSea dataset sample. Its PDB REMARK records OpenMM 8.2 relaxation and lower final energy; coordinates and connectivity are copied unchanged. No new relaxation was performed for this display.",
+    "connectivityNote": "Original CONECT closure: CYS 33 SG \u2014 CYS 43 SG; bond length 2.025 \u00c5. The cyclization bond is preserved in the downloaded PDB.",
+    "relaxation": {
+      "software": "OpenMM 8.2",
+      "initialEnergyKcalMol": -111.522,
+      "finalEnergyKcalMol": -155.761,
+      "originalPdbRemarks": [
+        "REMARK   1 CREATED WITH OPENMM 8.2, 2025-09-02",
+        "REMARK   1  INITIAL ENERGY: -111.522 KCAL/MOL",
+        "REMARK   1  FINAL ENERGY:   -155.761 KCAL/MOL"
+      ],
+      "note": "The PDB reports relaxation energies, not a per-structure convergence certificate."
+    },
+    "source": "CPSea_samples.tar.gz/CPSea_sample_100/AF-A0A3D0DN39-F1_0_33_43_relaxed_relaxed.pdb.gz",
+    "sourceUrl": "https://github.com/YZY010418/CPSea/blob/2de3e240dc8a4126155557453cdafefe374d60c6/CPSea_samples.tar.gz",
+    "sourceReadmeUrl": "https://github.com/YZY010418/CPSea/blob/2de3e240dc8a4126155557453cdafefe374d60c6/README.md",
+    "sourceCommit": "2de3e240dc8a4126155557453cdafefe374d60c6",
+    "sourceArchiveSha256": "e1caed968c2cd2d651c1912751474e5a1ee2b03a1100a4e9eeefcbf332936297",
+    "sha256": "b449b50e40d5cadf89a5ea314d92dbfb1c7d88cf8c76b352e6bf2106c723f873",
+    "sampling": "One example per cyclization class from the 100-complex official CPSea sample archive, chosen for peptide length near 12 residues and a compact atom count. This is an illustrative subset, not a random or statistically representative sample."
+  },
+  {
+    "id": "AF-A0A350T435-F1_0_548_559_relaxed_relaxed",
+    "label": "Isopeptide \u00b7 A0A350T435",
+    "file": "assets/structures/previous/AF-A0A350T435-F1_0_548_559_relaxed_relaxed.pdb",
+    "format": "pdb",
+    "dataset": "CPSea",
+    "receptorChains": [
+      "R"
+    ],
+    "ligandChains": [
+      "L"
+    ],
+    "cyclizationType": "Isopeptide",
+    "peptideResidueCount": 12,
+    "sequence": "KSRQNYQTDQKD",
+    "receptorResidueCount": 91,
+    "atomCount": 1715,
+    "hydrogenCount": 839,
+    "terminalCaps": [
+      "ACE",
+      "NME"
+    ],
+    "closureBond": {
+      "serials": [
+        25,
+        205
+      ],
+      "atomNames": [
+        "NZ",
+        "CG"
+      ],
+      "endpoints": [
+        {
+          "chain": "L",
+          "resi": 548,
+          "resn": "LYS",
+          "atom": "NZ"
+        },
+        {
+          "chain": "L",
+          "resi": 559,
+          "resn": "ASP",
+          "atom": "CG"
+        }
+      ],
+      "distanceAngstrom": 1.3435,
+      "evidence": "Explicit inter-residue CONECT record in the original PDB; not inferred from distance."
+    },
+    "relaxed": true,
+    "preparationNote": "Original CPSea dataset sample. Its PDB REMARK records OpenMM 8.2 relaxation and lower final energy; coordinates and connectivity are copied unchanged. No new relaxation was performed for this display.",
+    "connectivityNote": "Original CONECT closure: LYS 548 NZ \u2014 ASP 559 CG; bond length 1.343 \u00c5. The cyclization bond is preserved in the downloaded PDB.",
+    "relaxation": {
+      "software": "OpenMM 8.2",
+      "initialEnergyKcalMol": -1035.834,
+      "finalEnergyKcalMol": -1110.351,
+      "originalPdbRemarks": [
+        "REMARK   1 CREATED WITH OPENMM 8.2, 2025-09-03",
+        "REMARK   1  INITIAL ENERGY: -1035.834 KCAL/MOL",
+        "REMARK   1  FINAL ENERGY:   -1110.351 KCAL/MOL"
+      ],
+      "note": "The PDB reports relaxation energies, not a per-structure convergence certificate."
+    },
+    "source": "CPSea_samples.tar.gz/CPSea_sample_100/AF-A0A350T435-F1_0_548_559_relaxed_relaxed.pdb.gz",
+    "sourceUrl": "https://github.com/YZY010418/CPSea/blob/2de3e240dc8a4126155557453cdafefe374d60c6/CPSea_samples.tar.gz",
+    "sourceReadmeUrl": "https://github.com/YZY010418/CPSea/blob/2de3e240dc8a4126155557453cdafefe374d60c6/README.md",
+    "sourceCommit": "2de3e240dc8a4126155557453cdafefe374d60c6",
+    "sourceArchiveSha256": "e1caed968c2cd2d651c1912751474e5a1ee2b03a1100a4e9eeefcbf332936297",
+    "sha256": "2db5aa75f53da754f9c6774b1b83d6a17d1eccc25f3f90486c27fac95c85563b",
+    "sampling": "One example per cyclization class from the 100-complex official CPSea sample archive, chosen for peptide length near 12 residues and a compact atom count. This is an illustrative subset, not a random or statistically representative sample."
+  }
+]

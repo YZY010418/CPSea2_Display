@@ -14,6 +14,21 @@ test("real structures load and selectors preserve correct atom counts", async ({
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   await ready(page, "base");
+  const previous = await (
+    await page.request.get("/assets/data/previous.json")
+  ).json();
+  for (let i = 0; i < previous.length; i++) {
+    await page.selectOption("#previous-sample", String(i));
+    await ready(page, "previous");
+    await expect(page.locator("#previous-viewer")).toHaveAttribute(
+      "data-sample",
+      previous[i].id,
+    );
+    await expect(page.locator("#previous-viewer")).toHaveAttribute(
+      "data-atoms",
+      String(previous[i].atomCount),
+    );
+  }
   const base = await (
     await page.request.get("/assets/data/cpbase.json")
   ).json();
@@ -32,6 +47,9 @@ test("real structures load and selectors preserve correct atom counts", async ({
         await expect(page.locator("#base-viewer")).toHaveAttribute(
           "data-atoms",
           String(group.complexes[n].atomCount),
+        );
+        await expect(page.locator("#base-meta")).toContainText(
+          `${(group.complexes[n].rbsa * 100).toFixed(1)}%`,
         );
       }
     }
@@ -80,7 +98,7 @@ test("mobile layout and gestures, downloads, loading failure", async ({
   });
   const page = await context.newPage();
   await page.goto("/");
-  for (const key of ["base", "cap", "merged"]) {
+  for (const key of ["previous", "base", "cap", "merged"]) {
     await ready(page, key);
     expect(
       await page.evaluate(
@@ -200,6 +218,30 @@ test("side-chain toggles preserve cartoons and respect receptor visibility", asy
   expect((await counts("base", "R")).sticks).toBeGreaterThan(0);
   await page.uncheck("#base-receptor-sidechains");
   expect((await counts("base", "R")).sticks).toBe(0);
+  await ready(page, "previous");
+  await page.check("#previous-receptor-sidechains");
+  expect((await counts("previous", "R")).sticks).toBeGreaterThan(0);
+  expect((await counts("previous", "R")).cartoons).toBeGreaterThan(0);
+  await page.uncheck("#previous-receptor");
+  await expect(page.locator("#previous-receptor-sidechains")).toBeDisabled();
+  expect((await counts("previous", "R")).cartoons).toBe(0);
+  expect((await counts("previous", "L")).sticks).toBeGreaterThan(0);
+  await page.check("#previous-receptor");
+  const previous = await (
+    await page.request.get("/assets/data/previous.json")
+  ).json();
+  for (let i = 0; i < previous.length; i++) {
+    await page.selectOption("#previous-sample", String(i));
+    await ready(page, "previous");
+    const bonded = await page.evaluate((serials) => {
+      const atoms = window.__testViewers.get("previous").selectedAtoms({});
+      const [a, b] = serials.map((serial) =>
+        atoms.find((atom) => atom.serial === serial),
+      );
+      return a.bonds.includes(b.index) && b.bonds.includes(a.index);
+    }, previous[i].closureBond.serials);
+    expect(bonded).toBe(true);
+  }
   await ready(page, "merged");
   await page.check("#merged-receptor-sidechains");
   expect((await counts("merged", "R")).sticks).toBeGreaterThan(0);

@@ -162,27 +162,66 @@ function applyStyle(key) {
       addSideChains(viewer, sample.receptorChains || ["R"], colors.receptor);
     viewer.setStyle({ resn: ["ACE", "NME"] }, carbonStyle(colors.peptide));
   } else {
-    const showReceptor = $("merged-receptor").checked;
-    $("merged-receptor-sidechains").disabled = !showReceptor;
+    const showReceptor = $(`${key}-receptor`).checked;
+    $(`${key}-receptor-sidechains`).disabled = !showReceptor;
     if (showReceptor) {
       viewer.setStyle(
         { chain: sample.receptorChains || ["R"] },
         { cartoon: { color: colors.receptor, opacity: 0.8 } },
       );
-      if ($("merged-receptor-sidechains").checked)
+      if ($(`${key}-receptor-sidechains`).checked)
         addSideChains(viewer, sample.receptorChains || ["R"], colors.receptor);
     }
     viewer.setStyle(
       { chain: sample.ligandChains || ["L"] },
       carbonStyle(colors.peptide),
     );
-    viewer.setStyle(
-      sample.capSelection || { chain: "L", resn: "CAP" },
-      carbonStyle(colors.cap, true),
-    );
-    if (!$("merged-hydrogens").checked) viewer.setStyle({ elem: "H" }, {});
+    if (key === "merged") {
+      viewer.setStyle(
+        sample.capSelection || { chain: "L", resn: "CAP" },
+        carbonStyle(colors.cap, true),
+      );
+    }
+    if (!$(`${key}-hydrogens`).checked) viewer.setStyle({ elem: "H" }, {});
   }
   viewer.render();
+}
+function reciprocalPdbConnections(text) {
+  // PDB CONECT records may list an edge in only one direction. 3Dmol needs
+  // reciprocal adjacency to render both halves of the original closure bond.
+  const neighbors = new Map();
+  const lines = text.split("\n");
+  for (const line of lines) {
+    if (!line.startsWith("CONECT")) continue;
+    const ids = (line.slice(6).match(/.{1,5}/g) || []).map(Number);
+    for (const to of ids.slice(1)) {
+      for (const [a, b] of [
+        [ids[0], to],
+        [to, ids[0]],
+      ]) {
+        if (!neighbors.has(a)) neighbors.set(a, new Set());
+        neighbors.get(a).add(b);
+      }
+    }
+  }
+  const records = [];
+  for (const [from, connected] of neighbors) {
+    const ids = [...connected];
+    for (let i = 0; i < ids.length; i += 4)
+      records.push(
+        "CONECT" +
+          [from, ...ids.slice(i, i + 4)]
+            .map((id) => String(id).padStart(5))
+            .join(""),
+      );
+  }
+  return [
+    ...lines.filter(
+      (line) => !line.startsWith("CONECT") && line.trim() !== "END",
+    ),
+    ...records,
+    "END",
+  ].join("\n");
 }
 async function renderStructure(key) {
   const state = states.get(key);
@@ -197,7 +236,7 @@ async function renderStructure(key) {
     viewer.removeAllModels();
     viewer.removeAllLabels();
     const model = viewer.addModel(
-      text,
+      key === "previous" ? reciprocalPdbConnections(text) : text,
       state.sample.format || state.sample.file.split(".").pop(),
       { keepH: true },
     );
@@ -251,8 +290,44 @@ const visibility = new IntersectionObserver(
   },
   { rootMargin: "160px" },
 );
-for (const key of ["base", "cap", "merged"])
+for (const key of ["previous", "base", "cap", "merged"])
   visibility.observe($(`${key}-viewer`));
+
+async function initPrevious() {
+  const samples = await fetchData("assets/data/previous.json", true);
+  setOptions("previous-sample", samples, (sample) => sample.label);
+  function chooseSample() {
+    const sample = samples[Number($("previous-sample").value)];
+    $("previous-caption").textContent = sample.label;
+    metadata(
+      "previous-meta",
+      [
+        ["Cyclization", sample.cyclizationType],
+        ["Peptide length", `${sample.peptideResidueCount} residues`],
+        ["Receptor residues", sample.receptorResidueCount],
+        ["Atoms (including H)", sample.atomCount],
+      ],
+      sample.sequence,
+    );
+    provenance("previous-provenance", [
+      `Original CPSea sample: ${sample.id}. Source: ${sample.source}.`,
+      sample.preparationNote,
+      sample.connectivityNote,
+      "For rendering, original CONECT edges are mirrored in memory so both halves of each bond are drawn. Downloaded PDB files are unchanged.",
+      "These examples belong to the original CPSea dataset; CPbase, CPcap, and their merged structures are shown in the CPSea2 sections below.",
+      `SHA256: ${sample.sha256}`,
+    ]);
+    selectStructure("previous", sample);
+  }
+  $("previous-sample").addEventListener("change", chooseSample);
+  for (const id of [
+    "previous-receptor",
+    "previous-receptor-sidechains",
+    "previous-hydrogens",
+  ])
+    $(id).addEventListener("change", () => applyStyle("previous"));
+  chooseSample();
+}
 
 async function initBase() {
   const data = await fetchData("assets/data/cpbase.json", true);
@@ -275,7 +350,8 @@ async function initBase() {
         ["Peptide length", `${complex.length} residues`],
         ["Sampled complexes", group.complexes.length],
         ["Receptor residues", complex.receptorResidueCount],
-        ["BSA", complex.bsa !== undefined ? `${complex.bsa} Å²` : undefined],
+        ["BSA", `${complex.bsa} Å²`],
+        ["rBSA", `${(complex.rbsa * 100).toFixed(1)}%`],
       ],
       complex.sequence,
     );
@@ -287,6 +363,8 @@ async function initBase() {
       typeof data.provenance?.description === "string"
         ? data.provenance.description
         : "Coordinates are extracted from CPbase source structures without minimization. Original source residue numbering is retained.",
+      data.selection,
+      data.provenance.rbsaDefinition,
       "Sampling and source membership are documented in assets/data/cpbase.json.",
     ]);
     selectStructure("base", { ...complex, format: "pdb" });
@@ -419,6 +497,7 @@ async function initMerged() {
   chooseSample();
 }
 for (const [key, init] of [
+  ["previous", initPrevious],
   ["base", initBase],
   ["cap", initCap],
   ["merged", initMerged],

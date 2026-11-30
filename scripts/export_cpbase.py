@@ -17,11 +17,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'assets/structures/cpbase/source'
-OUT = ROOT / 'assets/structures/cpbase'
 AA = dict(zip('ALA ARG ASN ASP CYS GLN GLU GLY HIS ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL'.split(), 'ARNDCQEGHILKMFPSTWYV'))
-SHARDS = {'AF-A0A353CAL0-F1_0_cluster1': 3, 'AF-A0A7W1QY01-F1_0_cluster3': 8,
-          'AF-A0A359CE45-F1_0_cluster2': 3, 'AF-A0A6H9PH57-F1_0_cluster1': 6,
-          'AF-A0A355B7V6-F1_0_cluster0': 3, 'AF-A0A2H1XSS7-F1_0_cluster0': 2}
 
 
 def read_blocks(path):
@@ -90,7 +86,8 @@ def ranges(ids):
     return ','.join(str(a) if a == b else f'{a}-{b}' for a, b in spans)
 
 
-def export_group(group_id):
+def export_group(selection, metadata):
+    group_id = selection['id']
     path = SOURCE / (group_id + '.cif.gz')
     blocks = read_blocks(path)
     receptor = blocks[group_id + '_receptor']
@@ -100,20 +97,18 @@ def export_group(group_id):
     assert len(res_ids) == len(mapping), (group_id, len(res_ids), len(mapping))
     membership = {resid: {int(n) for n in row['_cpsea_receptor_ligand_map.ligand_ids'].split(',')} for resid, row in zip(res_ids, mapping)}
     ligands = [(int(name.rsplit('ligand', 1)[1]), atoms(block)) for name, block in blocks.items() if '_ligand' in name]
-    by_length = {}
-    for ligand_id, rows in sorted(ligands):
-        by_length.setdefault(len(ligand_residues(rows)), (ligand_id, rows))
-    lengths = sorted(by_length)
-    chosen_lengths = sorted({lengths[0], lengths[len(lengths) // 2], lengths[-1]})
-    assert len(chosen_lengths) == 3, (group_id, lengths)
+    ligand_lookup = dict(ligands)
     complexes = []
-    for length in chosen_lengths:
-        ligand_id, lig_atoms = by_length[length]
+    for ligand_id in selection['ligandIds']:
+        lig_atoms = ligand_lookup[ligand_id]
+        length = len(ligand_residues(lig_atoms))
         chosen_rec = [a for a in rec_atoms if ligand_id in membership[residue_id(a)]]
         chosen_res = {residue_id(a) for a in chosen_rec}
         ligand_res = ligand_residues(lig_atoms)
         assert chosen_res and not chosen_res.intersection(ligand_res)
         complex_id = f'{group_id}_ligand{ligand_id}'
+        metrics = metadata[complex_id]
+        assert length == int(metrics[2]), (complex_id, length, metrics[2])
         relative = f'assets/structures/cpbase/{complex_id}.pdb'
         lines = [f'REMARK 250 CPBASE DISPLAY SUBSET: {complex_id}',
                  'REMARK 250 SOURCE COORDINATES; NO RELAXATION PERFORMED.',
@@ -131,12 +126,13 @@ def export_group(group_id):
         complexes.append({'id': complex_id, 'label': f'Ligand {ligand_id} · {length} residues',
                           'file': relative, 'format': 'pdb', 'ligandId': ligand_id, 'length': length,
                           'sequence': ''.join(AA[r] for r in ligand_res.values()),
+                          'bsa': float(metrics[3]), 'rbsa': float(metrics[4]),
                           'ligandResidues': ranges(ligand_res), 'receptorResidues': ranges(chosen_res),
                           'receptorResidueCount': len(chosen_res), 'atomCount': len(chosen_rec) + len(lig_atoms),
                           'receptorChains': ['R'], 'ligandChains': ['L'],
                           'relaxed': False, 'sha256': hashlib.sha256(output.encode()).hexdigest()})
     source_id, domain, local_cluster = re.fullmatch(r'(AF-.+-F\d+)_(\d+)_cluster(\d+)', group_id).groups()
-    shard = SHARDS[group_id]
+    shard = selection['shard']
     return {'id': group_id, 'label': f'{source_id.removeprefix("AF-").removesuffix("-F1")} · group {local_cluster}',
             'sourceId': source_id, 'domainId': int(domain), 'localClusterId': int(local_cluster),
             'complexCount': len(ligands), 'sampledComplexCount': len(complexes),
@@ -150,9 +146,18 @@ def main():
     with (SOURCE / 'cluster_membership.tsv').open() as f:
         for row in csv.DictReader(f, delimiter='\t'):
             all_members.setdefault(row['cluster_center'], []).append(row['cluster_member'])
+    selection = json.loads((SOURCE / 'selection.json').read_text())
+    metadata = {}
+    with (SOURCE / 'selected_metadata.tsv').open() as f:
+        for row in csv.reader(f, delimiter='\t'):
+            assert row[0] not in metadata, row[0]
+            metadata[row[0]] = row
     clusters = []
-    for center, members in all_members.items():
-        groups = [export_group(g) for g in members if g in SHARDS]
+    for cluster in selection['clusters']:
+        center = cluster['id']
+        members = all_members[center]
+        assert all(g['id'] in members for g in cluster['groups'])
+        groups = [export_group(g, metadata) for g in cluster['groups']]
         clusters.append({'id': center, 'label': f'Sequence cluster {len(clusters) + 1:02d}',
                          'representativeGroupId': center, 'groupCount': len(members),
                          'sampledGroupCount': len(groups), 'groups': groups})
@@ -162,9 +167,15 @@ def main():
                   'group': 'A group of overlapping peptide windows mined from one source domain, stored together with their receptor-residue union and a per-ligand receptor map.',
                   'complex': 'One specific peptide window paired with its own receptor residues. Display structures are cropped with the per-ligand map, not the whole group receptor union.',
                   'namingNote': 'The _clusterN suffix in source filenames is the local group index, not the upper-level receptor-sequence cluster.'},
-              'selection': 'Three sequence clusters with two available groups each; shortest, middle and longest distinct peptide lengths in each group. This is a small illustrative subset, not a random or statistically representative sample.',
+              'selection': selection['description'],
               'provenance': {
-                  'sampledOn': '2026-11-30', 'coordinateState': 'Original CPbase coordinates, unrelaxed; no minimization or synthetic reconstruction performed.',
+                  'sampledOn': '2026-11-30',
+                  'selectionManifest': 'assets/structures/cpbase/source/selection.json',
+                  'metadataExcerpt': 'assets/structures/cpbase/source/selected_metadata.tsv',
+                  'metadataColumns': 'Original headerless rows: complex ID, source window, peptide length, BSA (A^2), rBSA, followed by unchanged source descriptors.',
+                  'metadataSource': 'CPSea-2/CPSea2.0_AFDB/CPSea2.0_AFDB_{shard}/CPbase_AFDB_metadata_{shard}.tsv',
+                  'rbsaDefinition': 'rBSA = BSA / SASA_free; BSA = SASA_free - SASA_bound for retained peptide residues, excluding precursor terminal residues. Values are copied from the original CPbase metadata, not recomputed for this display.',
+                  'coordinateState': 'Original CPbase coordinates, unrelaxed; no minimization or synthetic reconstruction performed.',
                   'clusterMap': 'Evaluate/Diversity/CPbase_AFDB_cluster.tsv',
                   'clusterMapExcerpt': 'assets/structures/cpbase/source/cluster_membership.tsv',
                   'groupingImplementation': 'CPSea-2/find_cpbase_AFDB.py lines 441-514',

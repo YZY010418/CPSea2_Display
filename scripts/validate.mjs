@@ -23,7 +23,11 @@ function validatePdb(sample, text) {
   const atoms = pdbAtoms(text);
   assert.equal(atoms.length, sample.atomCount, sample.id);
   const chains = new Set(atoms.map((line) => line[21]));
-  assert(chains.has("R") && chains.has("L"), `Missing chains in ${sample.id}`);
+  for (const chain of [
+    ...(sample.receptorChains || ["R"]),
+    ...(sample.ligandChains || ["L"]),
+  ])
+    assert(chains.has(chain), `Missing chain ${chain} in ${sample.id}`);
   for (const line of atoms) {
     for (const offset of [30, 38, 46])
       assert(
@@ -33,6 +37,7 @@ function validatePdb(sample, text) {
   }
   return atoms;
 }
+const previous = JSON.parse(await readFile("assets/data/previous.json"));
 const base = JSON.parse(await readFile("assets/data/cpbase.json"));
 const caps = JSON.parse(await readFile("assets/data/cpcap.json"));
 const merged = JSON.parse(await readFile("assets/data/merged.json"));
@@ -41,10 +46,73 @@ const membership = new Set(
     .split("\n")
     .map((line) => line.split("\t").slice(0, 2).join("\t")),
 );
+const sourceMetadata = new Map(
+  (await readFile(base.provenance.metadataExcerpt, "utf8"))
+    .trim()
+    .split("\n")
+    .map((line) => {
+      const columns = line.split("\t");
+      return [columns[0], columns];
+    }),
+);
+const selection = JSON.parse(await readFile(base.provenance.selectionManifest));
+const criteria = selection.replacementCriteria;
 let complexCount = 0,
   conformerCount = 0;
+for (const sample of previous) {
+  const text = await readSample(sample);
+  const atoms = validatePdb(sample, text);
+  const peptideResidues = new Set(
+    atoms
+      .filter(
+        (line) =>
+          sample.ligandChains.includes(line[21]) &&
+          !sample.terminalCaps.includes(line.slice(17, 20)),
+      )
+      .map((line) => line.slice(21, 27)),
+  );
+  const receptorResidues = new Set(
+    atoms
+      .filter((line) => sample.receptorChains.includes(line[21]))
+      .map((line) => line.slice(21, 27)),
+  );
+  assert.equal(peptideResidues.size, sample.peptideResidueCount);
+  assert.equal(receptorResidues.size, sample.receptorResidueCount);
+  assert(sample.source && sample.cyclizationType && sample.connectivityNote);
+  const [a, b] = sample.closureBond.serials;
+  const connected = text
+    .split("\n")
+    .filter((line) => line.startsWith("CONECT"))
+    .some((line) => {
+      const ids = line
+        .slice(6)
+        .match(/.{1,5}/g)
+        .map(Number);
+      return (
+        (ids[0] === a && ids.slice(1).includes(b)) ||
+        (ids[0] === b && ids.slice(1).includes(a))
+      );
+    });
+  assert(connected, `Missing original cyclization bond: ${sample.id}`);
+  const endpoints = [a, b].map((serial) =>
+    atoms.find((line) => Number(line.slice(6, 11)) === serial),
+  );
+  assert(endpoints.every(Boolean), sample.id);
+  const distance = Math.hypot(
+    ...[30, 38, 46].map(
+      (offset) =>
+        Number(endpoints[0].slice(offset, offset + 8)) -
+        Number(endpoints[1].slice(offset, offset + 8)),
+    ),
+  );
+  assert(
+    Math.abs(distance - sample.closureBond.distanceAngstrom) < 0.0001,
+    sample.id,
+  );
+}
 for (const cluster of base.clusters) {
   for (const group of cluster.groups) {
+    await readSample({ file: group.sourceFile, sha256: group.sourceSha256 });
     assert(
       membership.has(`${cluster.id}\t${group.id}`),
       `Missing source cluster membership: ${group.id}`,
@@ -52,6 +120,27 @@ for (const cluster of base.clusters) {
     for (const sample of group.complexes) {
       assert.equal(sample.relaxed, false);
       assert.equal(sample.sequence.length, sample.length);
+      const original = sourceMetadata.get(sample.id);
+      assert(original, `Missing original metadata: ${sample.id}`);
+      assert.equal(sample.length, Number(original[2]));
+      assert.equal(sample.bsa, Number(original[3]));
+      assert.equal(sample.rbsa, Number(original[4]));
+      if (
+        criteria.clusterPositions.includes(base.clusters.indexOf(cluster) + 1)
+      ) {
+        assert(
+          sample.length >= criteria.minPeptideLength &&
+            sample.length <= criteria.maxPeptideLength,
+        );
+        assert(
+          sample.rbsa >= criteria.minRbsa && sample.rbsa <= criteria.maxRbsa,
+        );
+      }
+      assert(Number.isFinite(sample.bsa) && sample.bsa > 0, sample.id);
+      assert(
+        Number.isFinite(sample.rbsa) && sample.rbsa > 0 && sample.rbsa <= 1,
+        sample.id,
+      );
       const atoms = validatePdb(sample, await readSample(sample));
       const receptorResidues = new Set(
         atoms
@@ -125,5 +214,5 @@ for (const sample of merged) {
   );
 }
 console.log(
-  `Validated source membership, coordinates, hashes and connectivity: ${complexCount} CPbase complexes, ${conformerCount} all-atom CPcap conformers, ${merged.length} relaxed merged complexes.`,
+  `Validated source membership, coordinates, hashes and connectivity: ${previous.length} original CPSea complexes, ${complexCount} CPbase complexes, ${conformerCount} all-atom CPcap conformers, ${merged.length} relaxed merged complexes.`,
 );

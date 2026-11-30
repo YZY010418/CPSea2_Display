@@ -15,7 +15,7 @@
     <script type="module" src="app.js"></script>
   </head>
   <body>
-    <a class="skip" href="#cpbase">Skip to structures</a>
+    <a class="skip" href="#previous">Skip to structures</a>
     <header class="site-header">
       <a class="wordmark" href="#top" aria-label="CPSea2 home"
         ><svg viewBox="0 0 32 32" aria-hidden="true">
@@ -27,7 +27,8 @@
         >CPSea<span>2</span><small>DISPLAY</small></a
       >
       <nav aria-label="Main navigation">
-        <a href="#cpbase">CPbase</a><a href="#cpcap">CPcap</a
+        <a href="#previous" title="Previous CPSea">CPSea</a
+        ><a href="#cpbase">CPbase</a><a href="#cpcap">CPcap</a
         ><a href="#merged">Merged</a
         ><a href="#resources" class="nav-resource">Resources ↗</a>
       </nav>
@@ -47,7 +48,7 @@
               structures from linear peptide–receptor interfaces to capping
               conformers and relaxed cyclic complexes.
             </p>
-            <a class="text-link" href="#cpbase"
+            <a class="text-link" href="#previous"
               >Explore the structures <span>↓</span></a
             >
           </div>
@@ -66,6 +67,113 @@
             ><span>Cyclic peptide · receptor</span></a
           >
         </div>
+      </section>
+      <section
+        class="section wrap previous-section"
+        id="previous"
+        aria-labelledby="previous-title"
+      >
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">BEFORE CPSEA2 / THE ORIGINAL DATASET</div>
+            <h2 id="previous-title">Previous CPSea</h2>
+          </div>
+          <p>
+            Explore cyclic peptide–protein complexes from the original CPSea
+            dataset, derived from AlphaFold structures. Inspect the cyclic
+            binder in its receptor context.
+          </p>
+        </div>
+        <div class="explorer">
+          <aside class="inspector">
+            <div class="panel-heading">
+              CPSEA EXPLORER <span class="small-tag">CYCLIC</span>
+            </div>
+            <label for="previous-sample">Sample</label
+            ><select id="previous-sample" disabled>
+              <option>Loading CPSea samples…</option>
+            </select>
+            <div id="previous-meta" class="metadata"></div>
+            <div class="check-row">
+              <input type="checkbox" id="previous-receptor" checked /><label
+                for="previous-receptor"
+                >Show receptor</label
+              >
+            </div>
+            <div class="check-row">
+              <input type="checkbox" id="previous-receptor-sidechains" /><label
+                for="previous-receptor-sidechains"
+                >Show receptor side chains</label
+              >
+            </div>
+            <div class="check-row">
+              <input type="checkbox" id="previous-hydrogens" /><label
+                for="previous-hydrogens"
+                >Show hydrogen atoms</label
+              >
+            </div>
+            <p class="data-note">
+              Receptor in cartoon; cyclic peptide in atomic detail.
+            </p>
+            <a
+              class="text-link previous-repo"
+              href="https://github.com/YZY010418/CPSea"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Explore the CPSea repository ↗</a
+            >
+          </aside>
+          <div class="structure-panel">
+            <div class="view-top">
+              <span id="previous-caption"
+                >CPSea · cyclic peptide–protein complex</span
+              ><span class="live-label">INTERACTIVE 3D</span>
+            </div>
+            <div class="canvas-wrap">
+              <div
+                id="previous-viewer"
+                class="molecule"
+                aria-label="Interactive original CPSea molecular structure"
+              ></div>
+              <div class="viewer-status" id="previous-status" role="status">
+                Loading structural data…
+              </div>
+              <div class="viewer-tools" data-view="previous">
+                <button data-action="zoom-in" aria-label="Zoom in CPSea">
+                  +</button
+                ><button data-action="zoom-out" aria-label="Zoom out CPSea">
+                  −</button
+                ><button data-action="reset" aria-label="Reset CPSea view">
+                  ↺</button
+                ><button
+                  data-action="fullscreen"
+                  aria-label="Expand CPSea viewer"
+                >
+                  ⛶
+                </button>
+              </div>
+              <div class="legend">
+                <span><i class="swatch receptor"></i>Receptor</span
+                ><span><i class="swatch peptide"></i>Cyclic peptide</span>
+              </div>
+            </div>
+            <div class="view-bottom">
+              <span class="gesture"
+                >Drag to rotate · scroll or pinch to zoom</span
+              >
+              <div class="button-row" data-view="previous">
+                <button data-action="focus">Focus peptide</button
+                ><button data-action="spin" aria-pressed="false">
+                  Auto rotate</button
+                ><a id="previous-download" class="download" download>↓ PDB</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <details class="provenance">
+          <summary>Original CPSea sample &amp; provenance</summary>
+          <div id="previous-provenance"></div>
+        </details>
       </section>
       <section class="section wrap" id="cpbase" aria-labelledby="base-title">
         <div class="section-heading">

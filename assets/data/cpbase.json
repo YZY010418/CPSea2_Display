@@ -8,9 +8,14 @@
     "complex": "One specific peptide window paired with its own receptor residues. Display structures are cropped with the per-ligand map, not the whole group receptor union.",
     "namingNote": "The _clusterN suffix in source filenames is the local group index, not the upper-level receptor-sequence cluster."
   },
-  "selection": "Three sequence clusters with two available groups each; shortest, middle and longest distinct peptide lengths in each group. This is a small illustrative subset, not a random or statistically representative sample.",
+  "selection": "Three illustrative sequence clusters with two groups and three complexes per group. Cluster 01 is retained. Replacement clusters 02 and 03 use 8\u201320-residue peptides with original rBSA between 0.35 and 0.60; shortest, middle and longest eligible lengths are displayed, choosing rBSA nearest 0.46 at each length. This is a curated display subset, not a random or statistically representative sample.",
   "provenance": {
     "sampledOn": "2026-11-30",
+    "selectionManifest": "assets/structures/cpbase/source/selection.json",
+    "metadataExcerpt": "assets/structures/cpbase/source/selected_metadata.tsv",
+    "metadataColumns": "Original headerless rows: complex ID, source window, peptide length, BSA (A^2), rBSA, followed by unchanged source descriptors.",
+    "metadataSource": "CPSea-2/CPSea2.0_AFDB/CPSea2.0_AFDB_{shard}/CPbase_AFDB_metadata_{shard}.tsv",
+    "rbsaDefinition": "rBSA = BSA / SASA_free; BSA = SASA_free - SASA_bound for retained peptide residues, excluding precursor terminal residues. Values are copied from the original CPbase metadata, not recomputed for this display.",
     "coordinateState": "Original CPbase coordinates, unrelaxed; no minimization or synthetic reconstruction performed.",
     "clusterMap": "Evaluate/Diversity/CPbase_AFDB_cluster.tsv",
     "clusterMapExcerpt": "assets/structures/cpbase/source/cluster_membership.tsv",
@@ -55,6 +60,8 @@
               "ligandId": 10,
               "length": 8,
               "sequence": "ERELVEAV",
+              "bsa": 437.63,
+              "rbsa": 0.4342,
               "ligandResidues": "247-254",
               "receptorResidues": "145,147-170,180-229",
               "receptorResidueCount": 75,
@@ -76,6 +83,8 @@
               "ligandId": 2,
               "length": 10,
               "sequence": "EKERELVEAV",
+              "bsa": 451.17,
+              "rbsa": 0.3623,
               "ligandResidues": "245-254",
               "receptorResidues": "145,147-170,180-227",
               "receptorResidueCount": 73,
@@ -97,6 +106,8 @@
               "ligandId": 3,
               "length": 12,
               "sequence": "KERELVEAVREA",
+              "bsa": 513.86,
+              "rbsa": 0.3635,
               "ligandResidues": "246-257",
               "receptorResidues": "145,147-170,180-228",
               "receptorResidueCount": 74,
@@ -132,6 +143,8 @@
               "ligandId": 8,
               "length": 8,
               "sequence": "REKEIIAA",
+              "bsa": 403.31,
+              "rbsa": 0.4086,
               "ligandResidues": "133-140",
               "receptorResidues": "32,34-57,67-115",
               "receptorResidueCount": 74,
@@ -153,6 +166,8 @@
               "ligandId": 7,
               "length": 11,
               "sequence": "REKEIIAALTE",
+              "bsa": 558.8,
+              "rbsa": 0.4248,
               "ligandResidues": "133-143",
               "receptorResidues": "32,34-57,67-115",
               "receptorResidueCount": 74,
@@ -174,6 +189,8 @@
               "ligandId": 1,
               "length": 13,
               "sequence": "DLREKEIIAALTE",
+              "bsa": 571.57,
+              "rbsa": 0.3808,
               "ligandResidues": "131-143",
               "receptorResidues": "32,34-57,67-113",
               "receptorResidueCount": 72,
@@ -192,36 +209,38 @@
       ]
     },
     {
-      "id": "AF-A0A359CE45-F1_0_cluster2",
+      "id": "AF-A0A2T0WR99-F1_0_cluster0",
       "label": "Sequence cluster 02",
-      "representativeGroupId": "AF-A0A359CE45-F1_0_cluster2",
-      "groupCount": 2,
+      "representativeGroupId": "AF-A0A2T0WR99-F1_0_cluster0",
+      "groupCount": 7,
       "sampledGroupCount": 2,
       "groups": [
         {
-          "id": "AF-A0A359CE45-F1_0_cluster2",
-          "label": "A0A359CE45 \u00b7 group 2",
-          "sourceId": "AF-A0A359CE45-F1",
+          "id": "AF-A0A2T0WR99-F1_0_cluster0",
+          "label": "A0A2T0WR99 \u00b7 group 0",
+          "sourceId": "AF-A0A2T0WR99-F1",
           "domainId": 0,
-          "localClusterId": 2,
-          "complexCount": 18,
+          "localClusterId": 0,
+          "complexCount": 30,
           "sampledComplexCount": 3,
-          "sourceFile": "assets/structures/cpbase/source/AF-A0A359CE45-F1_0_cluster2.cif.gz",
-          "sourceSha256": "ace77f552f93a9f8283443a1c817006969077500411ea970a3ef1a8fd38979eb",
-          "source": "CPSea-2/CPSea2.0_AFDB/CPSea2.0_AFDB_3/Clusters_AFDB_3/AF-A0A359CE45-F1_0_cluster2.cif.gz",
+          "sourceFile": "assets/structures/cpbase/source/AF-A0A2T0WR99-F1_0_cluster0.cif.gz",
+          "sourceSha256": "16d82e2a2ebd9a8d3cdb30b85068860744f686ca70c94d630490aff66a5b8ed3",
+          "source": "CPSea-2/CPSea2.0_AFDB/CPSea2.0_AFDB_3/Clusters_AFDB_3/AF-A0A2T0WR99-F1_0_cluster0.cif.gz",
           "complexes": [
             {
-              "id": "AF-A0A359CE45-F1_0_cluster2_ligand10",
-              "label": "Ligand 10 \u00b7 7 residues",
-              "file": "assets/structures/cpbase/AF-A0A359CE45-F1_0_cluster2_ligand10.pdb",
+              "id": "AF-A0A2T0WR99-F1_0_cluster0_ligand22",
+              "label": "Ligand 22 \u00b7 8 residues",
+              "file": "assets/structures/cpbase/AF-A0A2T0WR99-F1_0_cluster0_ligand22.pdb",
               "format": "pdb",
-              "ligandId": 10,
-              "length": 7,
-              "sequence": "ESNFEYI",
-              "ligandResidues": "265-271",
-              "receptorResidues": "156,158-187,203,205-206,218-225,227-247",
-              "receptorResidueCount": 63,
-              "atomCount": 546,
+              "ligandId": 22,
+              "length": 8,
+              "sequence": "LTIDGEEI",
+              "bsa": 410.06,
+              "rbsa": 0.4789,
+              "ligandResidues": "41-48",
+              "receptorResidues": "72-99,476-496,498-499,641-669",
+              "receptorResidueCount": 80,
+              "atomCount": 741,
               "receptorChains": [
                 "R"
               ],
@@ -229,20 +248,105 @@
                 "L"
               ],
               "relaxed": false,
-              "sha256": "e3851f974391588af348bb49503ed03b3af4ce3956394ff21c19881c9e65f6b2"
+              "sha256": "0998feed9b143ce058b2609d4ff770af5c9b3cf07f533806b3eec047537b2adb"
             },
             {
-              "id": "AF-A0A359CE45-F1_0_cluster2_ligand3",
-              "label": "Ligand 3 \u00b7 10 residues",
-              "file": "assets/structures/cpbase/AF-A0A359CE45-F1_0_cluster2_ligand3.pdb",
+              "id": "AF-A0A2T0WR99-F1_0_cluster0_ligand8",
+              "label": "Ligand 8 \u00b7 11 residues",
+              "file": "assets/structures/cpbase/AF-A0A2T0WR99-F1_0_cluster0_ligand8.pdb",
+              "format": "pdb",
+              "ligandId": 8,
+              "length": 11,
+              "sequence": "ELLTIDGEEIY",
+              "bsa": 553.47,
+              "rbsa": 0.4708,
+              "ligandResidues": "39-49",
+              "receptorResidues": "73-99,475-496,498-499,641-669",
+              "receptorResidueCount": 80,
+              "atomCount": 771,
+              "receptorChains": [
+                "R"
+              ],
+              "ligandChains": [
+                "L"
+              ],
+              "relaxed": false,
+              "sha256": "611a008a107944fe3974214e850299c07467f24ce8d112cc5de70eea095e8160"
+            },
+            {
+              "id": "AF-A0A2T0WR99-F1_0_cluster0_ligand17",
+              "label": "Ligand 17 \u00b7 13 residues",
+              "file": "assets/structures/cpbase/AF-A0A2T0WR99-F1_0_cluster0_ligand17.pdb",
+              "format": "pdb",
+              "ligandId": 17,
+              "length": 13,
+              "sequence": "LTIDGEEIYPEEF",
+              "bsa": 675.72,
+              "rbsa": 0.4551,
+              "ligandResidues": "41-53",
+              "receptorResidues": "77-99,107,110-111,114-115,118,474-496,498-499,641-670",
+              "receptorResidueCount": 84,
+              "atomCount": 827,
+              "receptorChains": [
+                "R"
+              ],
+              "ligandChains": [
+                "L"
+              ],
+              "relaxed": false,
+              "sha256": "73ab8f612d2b6425237751400a2d363399de85c01f65685d46345cda7003cbcd"
+            }
+          ]
+        },
+        {
+          "id": "AF-A0A1M7IQT5-F1_0_cluster0",
+          "label": "A0A1M7IQT5 \u00b7 group 0",
+          "sourceId": "AF-A0A1M7IQT5-F1",
+          "domainId": 0,
+          "localClusterId": 0,
+          "complexCount": 16,
+          "sampledComplexCount": 3,
+          "sourceFile": "assets/structures/cpbase/source/AF-A0A1M7IQT5-F1_0_cluster0.cif.gz",
+          "sourceSha256": "68bed8a146264cf35eb890c66027a7c6696fc0969aebce875e7b28de47cfa4b2",
+          "source": "CPSea-2/CPSea2.0_AFDB/CPSea2.0_AFDB_1/Clusters_AFDB_1/AF-A0A1M7IQT5-F1_0_cluster0.cif.gz",
+          "complexes": [
+            {
+              "id": "AF-A0A1M7IQT5-F1_0_cluster0_ligand12",
+              "label": "Ligand 12 \u00b7 8 residues",
+              "file": "assets/structures/cpbase/AF-A0A1M7IQT5-F1_0_cluster0_ligand12.pdb",
+              "format": "pdb",
+              "ligandId": 12,
+              "length": 8,
+              "sequence": "LKIDETTS",
+              "bsa": 432.6,
+              "rbsa": 0.4737,
+              "ligandResidues": "36-43",
+              "receptorResidues": "67-92,470-492,495-496,638-665",
+              "receptorResidueCount": 79,
+              "atomCount": 751,
+              "receptorChains": [
+                "R"
+              ],
+              "ligandChains": [
+                "L"
+              ],
+              "relaxed": false,
+              "sha256": "22ab4b059ec0e26bdf3e731ba0229c4df8fa3a06ee79cfdd21a299aa698a60a9"
+            },
+            {
+              "id": "AF-A0A1M7IQT5-F1_0_cluster0_ligand3",
+              "label": "Ligand 3 \u00b7 11 residues",
+              "file": "assets/structures/cpbase/AF-A0A1M7IQT5-F1_0_cluster0_ligand3.pdb",
               "format": "pdb",
               "ligandId": 3,
-              "length": 10,
-              "sequence": "GESNFEYIEV",
-              "ligandResidues": "264-273",
-              "receptorResidues": "156,158-187,203,205-206,218-225,227-246",
-              "receptorResidueCount": 62,
-              "atomCount": 557,
+              "length": 11,
+              "sequence": "LLKIDETTSDQ",
+              "bsa": 597.55,
+              "rbsa": 0.4727,
+              "ligandResidues": "35-45",
+              "receptorResidues": "69-92,470-492,495-496,638-666",
+              "receptorResidueCount": 78,
+              "atomCount": 769,
               "receptorChains": [
                 "R"
               ],
@@ -250,19 +354,150 @@
                 "L"
               ],
               "relaxed": false,
-              "sha256": "5029a6512e0197e5724f5d32ae5acc2e8f823a2be4b3849e32f865ee29a3c1a7"
+              "sha256": "55149691bb5474439ff0057b7894bc993c65845ae2c92af4c37bd518b300c811"
             },
             {
-              "id": "AF-A0A359CE45-F1_0_cluster2_ligand1",
-              "label": "Ligand 1 \u00b7 12 residues",
-              "file": "assets/structures/cpbase/AF-A0A359CE45-F1_0_cluster2_ligand1.pdb",
+              "id": "AF-A0A1M7IQT5-F1_0_cluster0_ligand1",
+              "label": "Ligand 1 \u00b7 13 residues",
+              "file": "assets/structures/cpbase/AF-A0A1M7IQT5-F1_0_cluster0_ligand1.pdb",
               "format": "pdb",
               "ligandId": 1,
-              "length": 12,
-              "sequence": "GESNFEYIEVVS",
-              "ligandResidues": "264-275",
-              "receptorResidues": "156,158-187,203,205-206,218-225,227-246",
-              "receptorResidueCount": 62,
+              "length": 13,
+              "sequence": "LLKIDETTSDQEE",
+              "bsa": 706.96,
+              "rbsa": 0.4761,
+              "ligandResidues": "35-47",
+              "receptorResidues": "71-92,100,103-104,107-108,111,469-493,495-496,638-666",
+              "receptorResidueCount": 84,
+              "atomCount": 848,
+              "receptorChains": [
+                "R"
+              ],
+              "ligandChains": [
+                "L"
+              ],
+              "relaxed": false,
+              "sha256": "13dbb5ff640f5a6fe349f2a78d228811eae980bde11882521c73516bfb9db728"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AF-A0A0X3T9W2-F1_0_cluster13",
+      "label": "Sequence cluster 03",
+      "representativeGroupId": "AF-A0A0X3T9W2-F1_0_cluster13",
+      "groupCount": 17,
+      "sampledGroupCount": 2,
+      "groups": [
+        {
+          "id": "AF-A0A0X3T9W2-F1_0_cluster4",
+          "label": "A0A0X3T9W2 \u00b7 group 4",
+          "sourceId": "AF-A0A0X3T9W2-F1",
+          "domainId": 0,
+          "localClusterId": 4,
+          "complexCount": 41,
+          "sampledComplexCount": 3,
+          "sourceFile": "assets/structures/cpbase/source/AF-A0A0X3T9W2-F1_0_cluster4.cif.gz",
+          "sourceSha256": "0666270d151a6b6e93e467ef06628625b3d1d5ef8a7dec26c18171aed22449cb",
+          "source": "CPSea-2/CPSea2.0_AFDB/CPSea2.0_AFDB_0/Clusters_AFDB_0/AF-A0A0X3T9W2-F1_0_cluster4.cif.gz",
+          "complexes": [
+            {
+              "id": "AF-A0A0X3T9W2-F1_0_cluster4_ligand26",
+              "label": "Ligand 26 \u00b7 8 residues",
+              "file": "assets/structures/cpbase/AF-A0A0X3T9W2-F1_0_cluster4_ligand26.pdb",
+              "format": "pdb",
+              "ligandId": 26,
+              "length": 8,
+              "sequence": "RQSVLKAA",
+              "bsa": 433.47,
+              "rbsa": 0.4642,
+              "ligandResidues": "189-196",
+              "receptorResidues": "214-217,219-220,262-278,281,307-314,336-341,345-356,371,373,376-398,413,416-449",
+              "receptorResidueCount": 110,
+              "atomCount": 910,
+              "receptorChains": [
+                "R"
+              ],
+              "ligandChains": [
+                "L"
+              ],
+              "relaxed": false,
+              "sha256": "987068ca400715a11d2c850a6d3df18a5eadbadbb8a963855618316b03e4cec3"
+            },
+            {
+              "id": "AF-A0A0X3T9W2-F1_0_cluster4_ligand28",
+              "label": "Ligand 28 \u00b7 11 residues",
+              "file": "assets/structures/cpbase/AF-A0A0X3T9W2-F1_0_cluster4_ligand28.pdb",
+              "format": "pdb",
+              "ligandId": 28,
+              "length": 11,
+              "sequence": "QSVLKAAVTGE",
+              "bsa": 506.14,
+              "rbsa": 0.4577,
+              "ligandResidues": "190-200",
+              "receptorResidues": "218-220,223,260-282,308-314,336-341,345-356,371-398,412-448",
+              "receptorResidueCount": 117,
+              "atomCount": 984,
+              "receptorChains": [
+                "R"
+              ],
+              "ligandChains": [
+                "L"
+              ],
+              "relaxed": false,
+              "sha256": "56530d12cd0db60b424e4e302c710529240e3505d857765a129ae8f69ffc99fa"
+            },
+            {
+              "id": "AF-A0A0X3T9W2-F1_0_cluster4_ligand3",
+              "label": "Ligand 3 \u00b7 13 residues",
+              "file": "assets/structures/cpbase/AF-A0A0X3T9W2-F1_0_cluster4_ligand3.pdb",
+              "format": "pdb",
+              "ligandId": 3,
+              "length": 13,
+              "sequence": "LKQYRQSVLKAAV",
+              "bsa": 737.98,
+              "rbsa": 0.4619,
+              "ligandResidues": "185-197",
+              "receptorResidues": "215-220,223,260-282,306-314,336-341,345-356,371-398,412-454",
+              "receptorResidueCount": 128,
+              "atomCount": 1090,
+              "receptorChains": [
+                "R"
+              ],
+              "ligandChains": [
+                "L"
+              ],
+              "relaxed": false,
+              "sha256": "aa5a5c6837574231376e8771875870f14a00ee9dddb8a173306cf82bb7749073"
+            }
+          ]
+        },
+        {
+          "id": "AF-A0A831TBJ2-F1_0_cluster1",
+          "label": "A0A831TBJ2 \u00b7 group 1",
+          "sourceId": "AF-A0A831TBJ2-F1",
+          "domainId": 0,
+          "localClusterId": 1,
+          "complexCount": 9,
+          "sampledComplexCount": 3,
+          "sourceFile": "assets/structures/cpbase/source/AF-A0A831TBJ2-F1_0_cluster1.cif.gz",
+          "sourceSha256": "2a20caa07480b4182bff40f54f0708a0996a5ff2a4fbf95aa4234c1a8baadd5e",
+          "source": "CPSea-2/CPSea2.0_AFDB/CPSea2.0_AFDB_8/Clusters_AFDB_8/AF-A0A831TBJ2-F1_0_cluster1.cif.gz",
+          "complexes": [
+            {
+              "id": "AF-A0A831TBJ2-F1_0_cluster1_ligand5",
+              "label": "Ligand 5 \u00b7 8 residues",
+              "file": "assets/structures/cpbase/AF-A0A831TBJ2-F1_0_cluster1_ligand5.pdb",
+              "format": "pdb",
+              "ligandId": 5,
+              "length": 8,
+              "sequence": "RDQCLPDY",
+              "bsa": 453.39,
+              "rbsa": 0.3994,
+              "ligandResidues": "70-77",
+              "receptorResidues": "3-11,26-38,44-52,104-137",
+              "receptorResidueCount": 65,
               "atomCount": 570,
               "receptorChains": [
                 "R"
@@ -271,120 +506,22 @@
                 "L"
               ],
               "relaxed": false,
-              "sha256": "0fda7247a71437440d83241141c9ce0e10a94732fb41164c21b481109e4161aa"
-            }
-          ]
-        },
-        {
-          "id": "AF-A0A6H9PH57-F1_0_cluster1",
-          "label": "A0A6H9PH57 \u00b7 group 1",
-          "sourceId": "AF-A0A6H9PH57-F1",
-          "domainId": 0,
-          "localClusterId": 1,
-          "complexCount": 12,
-          "sampledComplexCount": 3,
-          "sourceFile": "assets/structures/cpbase/source/AF-A0A6H9PH57-F1_0_cluster1.cif.gz",
-          "sourceSha256": "e4f41fa347eda78327b37d5dbf7f812ade522664fac8faec45c083e096c575a4",
-          "source": "CPSea-2/CPSea2.0_AFDB/CPSea2.0_AFDB_6/Clusters_AFDB_6/AF-A0A6H9PH57-F1_0_cluster1.cif.gz",
-          "complexes": [
-            {
-              "id": "AF-A0A6H9PH57-F1_0_cluster1_ligand12",
-              "label": "Ligand 12 \u00b7 6 residues",
-              "file": "assets/structures/cpbase/AF-A0A6H9PH57-F1_0_cluster1_ligand12.pdb",
-              "format": "pdb",
-              "ligandId": 12,
-              "length": 6,
-              "sequence": "NFEFVE",
-              "ligandResidues": "200-205",
-              "receptorResidues": "88-119,133,135,137,150-179",
-              "receptorResidueCount": 65,
-              "atomCount": 554,
-              "receptorChains": [
-                "R"
-              ],
-              "ligandChains": [
-                "L"
-              ],
-              "relaxed": false,
-              "sha256": "d6e49ddf4b95dc7040161aa08f09c14b1924d8938db8da889d8dcd39babe1c75"
+              "sha256": "39f54850d51bbf4b6541c4be522c5242e58849d75131710517f0d8246d0add43"
             },
             {
-              "id": "AF-A0A6H9PH57-F1_0_cluster1_ligand3",
-              "label": "Ligand 3 \u00b7 9 residues",
-              "file": "assets/structures/cpbase/AF-A0A6H9PH57-F1_0_cluster1_ligand3.pdb",
-              "format": "pdb",
-              "ligandId": 3,
-              "length": 9,
-              "sequence": "DSNFEFVEV",
-              "ligandResidues": "198-206",
-              "receptorResidues": "88-119,133,135,137,150-177",
-              "receptorResidueCount": 63,
-              "atomCount": 554,
-              "receptorChains": [
-                "R"
-              ],
-              "ligandChains": [
-                "L"
-              ],
-              "relaxed": false,
-              "sha256": "f507cf5f32397daafa62771585845ace102ebd85986a2f255d08d1af67b4ab72"
-            },
-            {
-              "id": "AF-A0A6H9PH57-F1_0_cluster1_ligand1",
-              "label": "Ligand 1 \u00b7 11 residues",
-              "file": "assets/structures/cpbase/AF-A0A6H9PH57-F1_0_cluster1_ligand1.pdb",
-              "format": "pdb",
-              "ligandId": 1,
-              "length": 11,
-              "sequence": "DSNFEFVEVAS",
-              "ligandResidues": "198-208",
-              "receptorResidues": "88-119,133,135,137,150-177",
-              "receptorResidueCount": 63,
-              "atomCount": 565,
-              "receptorChains": [
-                "R"
-              ],
-              "ligandChains": [
-                "L"
-              ],
-              "relaxed": false,
-              "sha256": "7fd0e96847f7d4769d98934fe9b4bd0f54e560c6fe3725bf88dd726da543f3ae"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "AF-A0A355B7V6-F1_0_cluster0",
-      "label": "Sequence cluster 03",
-      "representativeGroupId": "AF-A0A355B7V6-F1_0_cluster0",
-      "groupCount": 5,
-      "sampledGroupCount": 2,
-      "groups": [
-        {
-          "id": "AF-A0A355B7V6-F1_0_cluster0",
-          "label": "A0A355B7V6 \u00b7 group 0",
-          "sourceId": "AF-A0A355B7V6-F1",
-          "domainId": 0,
-          "localClusterId": 0,
-          "complexCount": 16,
-          "sampledComplexCount": 3,
-          "sourceFile": "assets/structures/cpbase/source/AF-A0A355B7V6-F1_0_cluster0.cif.gz",
-          "sourceSha256": "8e3e20ffe606296502e5cf7c63abd4f6b09648c8387a0a08501fd92008a58c3d",
-          "source": "CPSea-2/CPSea2.0_AFDB/CPSea2.0_AFDB_3/Clusters_AFDB_3/AF-A0A355B7V6-F1_0_cluster0.cif.gz",
-          "complexes": [
-            {
-              "id": "AF-A0A355B7V6-F1_0_cluster0_ligand6",
-              "label": "Ligand 6 \u00b7 3 residues",
-              "file": "assets/structures/cpbase/AF-A0A355B7V6-F1_0_cluster0_ligand6.pdb",
+              "id": "AF-A0A831TBJ2-F1_0_cluster1_ligand6",
+              "label": "Ligand 6 \u00b7 10 residues",
+              "file": "assets/structures/cpbase/AF-A0A831TBJ2-F1_0_cluster1_ligand6.pdb",
               "format": "pdb",
               "ligandId": 6,
-              "length": 3,
-              "sequence": "ERI",
-              "ligandResidues": "2-4",
-              "receptorResidues": "22-48,59-74,80-89,91,247-248,251,278-308,310-336,340,343-344,347,351,369-382,394-421,431-432,434,438,460-462,466-471",
-              "receptorResidueCount": 175,
-              "atomCount": 1521,
+              "length": 10,
+              "sequence": "DQCLPDYLVA",
+              "bsa": 604.54,
+              "rbsa": 0.4845,
+              "ligandResidues": "71-80",
+              "receptorResidues": "3-11,26-53,102-137",
+              "receptorResidueCount": 73,
+              "atomCount": 631,
               "receptorChains": [
                 "R"
               ],
@@ -392,20 +529,22 @@
                 "L"
               ],
               "relaxed": false,
-              "sha256": "321328984990c7e530d9a8d59b70ae5a90564deea26950f1fd208ae0d9541afd"
+              "sha256": "8ba5d17ca507d057b0b0ddc0a389f82f4ce230b34c549b6f801c23f921f680bc"
             },
             {
-              "id": "AF-A0A355B7V6-F1_0_cluster0_ligand3",
-              "label": "Ligand 3 \u00b7 6 residues",
-              "file": "assets/structures/cpbase/AF-A0A355B7V6-F1_0_cluster0_ligand3.pdb",
+              "id": "AF-A0A831TBJ2-F1_0_cluster1_ligand3",
+              "label": "Ligand 3 \u00b7 12 residues",
+              "file": "assets/structures/cpbase/AF-A0A831TBJ2-F1_0_cluster1_ligand3.pdb",
               "format": "pdb",
               "ligandId": 3,
-              "length": 6,
-              "sequence": "ERIYFD",
-              "ligandResidues": "2-7",
-              "receptorResidues": "25-53,55-75,80-92,95-96,247-248,251-256,258-259,264,271-336,340,343-344,347,351,369-382,394-421,431-432,434,438,460-462,466-471",
-              "receptorResidueCount": 202,
-              "atomCount": 1781,
+              "length": 12,
+              "sequence": "RDQCLPDYLVAV",
+              "bsa": 617.18,
+              "rbsa": 0.4324,
+              "ligandResidues": "70-81",
+              "receptorResidues": "3-11,26-52,102-137",
+              "receptorResidueCount": 72,
+              "atomCount": 645,
               "receptorChains": [
                 "R"
               ],
@@ -413,105 +552,7 @@
                 "L"
               ],
               "relaxed": false,
-              "sha256": "d89830a6419b946fddadbd054cf2dc6b54bf43deb6f1e9719390ae2197f1a996"
-            },
-            {
-              "id": "AF-A0A355B7V6-F1_0_cluster0_ligand1",
-              "label": "Ligand 1 \u00b7 8 residues",
-              "file": "assets/structures/cpbase/AF-A0A355B7V6-F1_0_cluster0_ligand1.pdb",
-              "format": "pdb",
-              "ligandId": 1,
-              "length": 8,
-              "sequence": "ERIYFDKQ",
-              "ligandResidues": "2-9",
-              "receptorResidues": "27-75,80-96,185,247-248,251-256,258-259,264,271-336,340,343-344,347,351,369-382,394-421,431-432,434,438,460-462,466-471",
-              "receptorResidueCount": 204,
-              "atomCount": 1814,
-              "receptorChains": [
-                "R"
-              ],
-              "ligandChains": [
-                "L"
-              ],
-              "relaxed": false,
-              "sha256": "d3d772187bcd87f876d802692edd7d322fb6f7bed699016d9e8e5b64d7795d66"
-            }
-          ]
-        },
-        {
-          "id": "AF-A0A2H1XSS7-F1_0_cluster0",
-          "label": "A0A2H1XSS7 \u00b7 group 0",
-          "sourceId": "AF-A0A2H1XSS7-F1",
-          "domainId": 0,
-          "localClusterId": 0,
-          "complexCount": 14,
-          "sampledComplexCount": 3,
-          "sourceFile": "assets/structures/cpbase/source/AF-A0A2H1XSS7-F1_0_cluster0.cif.gz",
-          "sourceSha256": "4d41fa2c091275bd2449a76b61c242a05026f4b61a112576abc3276648b4dbf4",
-          "source": "CPSea-2/CPSea2.0_AFDB/CPSea2.0_AFDB_2/Clusters_AFDB_2/AF-A0A2H1XSS7-F1_0_cluster0.cif.gz",
-          "complexes": [
-            {
-              "id": "AF-A0A2H1XSS7-F1_0_cluster0_ligand5",
-              "label": "Ligand 5 \u00b7 3 residues",
-              "file": "assets/structures/cpbase/AF-A0A2H1XSS7-F1_0_cluster0_ligand5.pdb",
-              "format": "pdb",
-              "ligandId": 5,
-              "length": 3,
-              "sequence": "ARV",
-              "ligandResidues": "2-4",
-              "receptorResidues": "22-46,57-72,78-87,89,238-239,242-243,269-299,301-319,324,337,359-372,385-408,410,422,424,428,450,452,458-462",
-              "receptorResidueCount": 157,
-              "atomCount": 1361,
-              "receptorChains": [
-                "R"
-              ],
-              "ligandChains": [
-                "L"
-              ],
-              "relaxed": false,
-              "sha256": "e92752e42632b74f1472aa41cd697f6f9564fe55072be0ae269bd99f9714330d"
-            },
-            {
-              "id": "AF-A0A2H1XSS7-F1_0_cluster0_ligand3",
-              "label": "Ligand 3 \u00b7 6 residues",
-              "file": "assets/structures/cpbase/AF-A0A2H1XSS7-F1_0_cluster0_ligand3.pdb",
-              "format": "pdb",
-              "ligandId": 3,
-              "length": 6,
-              "sequence": "ARVYFD",
-              "ligandResidues": "2-7",
-              "receptorResidues": "25-51,53-73,78-90,93,238-239,242-247,249-250,255-257,262-319,324,337,359-372,385-408,410,422,424,428,450,452,458-462",
-              "receptorResidueCount": 184,
-              "atomCount": 1634,
-              "receptorChains": [
-                "R"
-              ],
-              "ligandChains": [
-                "L"
-              ],
-              "relaxed": false,
-              "sha256": "dbbd02be7a5b5ee0be34ac0ab768074daebde149dce7a8632a721cde3b1c2b61"
-            },
-            {
-              "id": "AF-A0A2H1XSS7-F1_0_cluster0_ligand1",
-              "label": "Ligand 1 \u00b7 8 residues",
-              "file": "assets/structures/cpbase/AF-A0A2H1XSS7-F1_0_cluster0_ligand1.pdb",
-              "format": "pdb",
-              "ligandId": 1,
-              "length": 8,
-              "sequence": "ARVYFDKQ",
-              "ligandResidues": "2-9",
-              "receptorResidues": "27-73,78-94,176,238-239,242-247,249-250,255-258,262-319,324,337,359-372,385-408,410,422,424,428,450,452,458-462",
-              "receptorResidueCount": 188,
-              "atomCount": 1685,
-              "receptorChains": [
-                "R"
-              ],
-              "ligandChains": [
-                "L"
-              ],
-              "relaxed": false,
-              "sha256": "f4671e0c2986bd19c40c2cc240321abfb2dbba36901121a16a9f67c1c9824692"
+              "sha256": "f22e2f99cbad7d6163dc1e38017919649bace84e2ce99360d175583b9e6aea1e"
             }
           ]
         }
